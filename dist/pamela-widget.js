@@ -8,7 +8,10 @@
  }
  const w=document.createElement('elevenlabs-convai');
  w.setAttribute('variant','compact');w.setAttribute('avatar-image-url',location.origin+'/assets/pamela-avatar.webp');w.setAttribute('show-avatar-when-collapsed','true');w.setAttribute('placement','bottom-right');w.setAttribute('action-text','Talk to Pamela');w.setAttribute('start-call-text','Start conversation');
- w.addEventListener('elevenlabs-convai:call',e=>{setTimeout(refresh,1500);e.detail.config.clientTools={
+ // One live call per browser: starting a call in one tab hangs up any other tab's call (two calls fight over the speaker).
+ const tabs='BroadcastChannel' in window?new BroadcastChannel('pamela-call'):null;
+ tabs&&(tabs.onmessage=()=>{const b=[...(w.shadowRoot?.querySelectorAll('button')||[])].find(x=>/^end/i.test((x.textContent||'')+(x.getAttribute('aria-label')||'')));b&&b.click();});
+ w.addEventListener('elevenlabs-convai:call',e=>{tabs?.postMessage('call');setTimeout(refresh,1500);e.detail.config.clientTools={
   prepare_ride_request:p=>window.carePamela?.prefill(p)??JSON.stringify({success:false,message:'Form unavailable; ask them to call 214-566-3869.'}),
   submit_ride_request:p=>window.carePamela?.submitRequest(p)??JSON.stringify({sent:false,message:'Form unavailable; ask them to call 214-566-3869.'})
  };});
