@@ -14,7 +14,7 @@
   prepare_ride_request:p=>window.carePamela?.prefill(p)??JSON.stringify({success:false,message:'Form unavailable; ask them to call 214-566-3869.'}),
   submit_ride_request:p=>window.carePamela?.submitRequest(p)??JSON.stringify({sent:false,message:'Form unavailable; ask them to call 214-566-3869.'})
  };});
- function open(){const b=w.shadowRoot?.querySelector('button');if(b)b.click();else location.href='tel:+12145663869';}
+ function open(){const bs=[...(w.shadowRoot?.querySelectorAll('button')||[])];const b=bs.find(x=>/start a call|call/i.test((x.textContent||'')+(x.getAttribute('aria-label')||'')))||bs[0];if(b)b.click();else location.href='tel:+12145663869';}
  // shortcut: signed links last ~15 min; refreshed every 10 min while the page is open.
  const refresh=()=>signedUrl().then(u=>w.setAttribute('signed-url',u)).catch(()=>{});
  refresh().then(()=>{document.body.append(w);setInterval(()=>{sessionStorage.removeItem(KEY);refresh();},600000);});
