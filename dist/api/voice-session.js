@@ -28,9 +28,11 @@ module.exports=async(req,res)=>{
  try{
   pending ||= provision(key).catch(e=>{pending=null;throw e;});
   const agentId=await pending;
-  const data=await provider('/v1/convai/conversation/get-signed-url?agent_id='+encodeURIComponent(agentId),key);
+  const id=encodeURIComponent(agentId);
+  // WebRTC token for voice (native call audio on phones); signed URL for typed chat.
+  const [data,rtc]=await Promise.all([provider('/v1/convai/conversation/get-signed-url?agent_id='+id,key),provider('/v1/convai/conversation/token?agent_id='+id,key).catch(()=>({}))]);
   if(typeof data.signed_url!=='string')throw new Error('Missing signed URL');
-  return res.json({signed_url:data.signed_url});
+  return res.json({signed_url:data.signed_url,...(typeof rtc.token==='string'?{conversation_token:rtc.token}:{})});
  }catch(e){
   const permissions=e.message==='missing_permissions'||e.message==='unauthorized';
   return res.status(503).json({code:permissions?'VOICE_PERMISSION_REQUIRED':'VOICE_UNAVAILABLE',error:'Pamela is temporarily unavailable. Please call 214-566-3869 or use the ride request form.'});

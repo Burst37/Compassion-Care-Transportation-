@@ -105,8 +105,9 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
    let data;try{data=await response.json();}catch{throw new Error('The assistant is temporarily unavailable. Please call 214-566-3869.');}
    if(!response.ok)throw new Error(data.error||'The assistant is temporarily unavailable. Please call 214-566-3869.');
    if(current!==generation)return null;
+   const transport=withVoice&&data.conversation_token?{conversationToken:data.conversation_token,connectionType:'webrtc'}:{signedUrl:data.signed_url,connectionType:'websocket'};
    const created=await startSession({
-    signedUrl:data.signed_url,connectionType:'websocket',textOnly:!withVoice,
+    ...transport,textOnly:!withVoice,
     overrides:{conversation:{textOnly:!withVoice}},
     clientTools:{prepare_ride_request:prefill,submit_ride_request:submitRequest},
     onMessage:({message,role,source,event_id})=>{
@@ -141,10 +142,11 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
    return null;
   }finally{if(current===generation){connecting=null;controls();}}
  }
+ const primeMic=()=>navigator.mediaDevices?.getUserMedia?.({audio:true}).then(m=>m.getTracks().forEach(t=>t.stop())).catch(()=>{});
  toggle.addEventListener('click',async()=>{
-  if(session&&!voice){await end('Switching to voice…');await connect(true);return;}
+  if(session&&!voice){primeMic();await end('Switching to voice…');await connect(true);return;}
   if(session||connecting){await end();return;}
-  await connect(true);
+  primeMic();await connect(true);
  });
  mute.addEventListener('click',()=>{if(!session||!voice)return;muted=!muted;session.setMicMuted(muted);touch();controls();setStatus(muted?'Microphone muted. You can type below.':'Listening. Go ahead.');});
  stop.addEventListener('click',()=>{
