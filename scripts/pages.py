@@ -62,8 +62,8 @@ for key, name, county, areas, near in CITIES:
     links = ''.join(f'<li><a href="/services/{s}/">{t} in {name}</a></li>' for s, t in SERVICES)
     nearby = ', '.join(f'<a href="/dallas-fort-worth/{slug(n)}/">{n}</a>' for n in near)
     main = (f'<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/dallas-fort-worth/">Service area</a></nav>'
-            f'<p class="eyebrow">{esc(county.upper())}, TEXAS</p><h1>Non-emergency medical transportation in {name}</h1>'
-            f'<p class="lead">Wheelchair and ambulatory rides from {name} homes to hospitals, clinics, dialysis centers and care facilities. Call <a href="tel:+12145663869">214-566-3869</a>.</p>'
+            f'<h1>Non-emergency medical transportation in {name}</h1>'
+            f'<p class="lead">Wheelchair and ambulatory rides from {name} homes to hospitals, clinics, dialysis centers and care facilities. Serving {name} and {county}. Call <a href="tel:+12145663869">214-566-3869</a>.</p>'
             f'<section><h2>Rides across {name}</h2><p>Compassion Care Transport plans non-emergency trips for passengers in {areas}. Pickups and drop-offs can be at a home, hospital, clinic, doctor’s office, nursing home or assisted living community. Share both addresses and the team will confirm availability, vehicle suitability and assistance for your trip.</p></section>'
             f'<section class="trip-checklist"><h2>Transportation for {name} passengers</h2><ul>{links}</ul></section>'
             f'<section><h2>Recurring and return rides</h2><p>Dialysis, therapy and follow-up visits often repeat each week. Ask about a recurring schedule and a return ride when you request your first trip, so the team can plan the full journey.</p></section>'
@@ -79,7 +79,7 @@ for key, name, county, areas, near in CITIES:
 hub = ''.join(f'<li><a href="/dallas-fort-worth/{c[0]}/">{c[1]}</a> <span class="caption">{c[2]}</span></li>' for c in CITIES)
 urls.append(page('/dallas-fort-worth/', 'Dallas–Fort Worth Service Area | Compassion Care Transport',
                  'Cities served by Compassion Care non-emergency medical transportation across Dallas–Fort Worth. Call 214-566-3869 to confirm your pickup.',
-                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Service area</nav><p class="eyebrow">OUR SERVICE AREA</p>'
+                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Service area</nav>'
                  '<h1>Medical transportation across Dallas–Fort Worth</h1><p class="lead">Non-emergency wheelchair and ambulatory rides in these communities and the areas around them. Don’t see your city? Call 214-566-3869; the team reviews every pickup.</p>'
                  f'<section class="trip-checklist"><h2>Cities we serve</h2><ul>{hub}</ul></section>{FORM}',
                  {'@context': 'https://schema.org', '@graph': [{**ORG, 'areaServed': [{'@type': 'City', 'name': c[1] + ', Texas'} for c in CITIES]}, crumbs(('Home', '/'), ('Service area', '/dallas-fort-worth/'))]}))
@@ -91,7 +91,7 @@ ref_form = FORM.replace('<h2>Let’s plan<br>your ride.</h2><p>Start with the tr
     .replace('<option>Hospital discharges</option>', '<option selected>Hospital discharges</option>')
 urls.append(page('/for-facilities/', 'Patient Transportation for Hospitals & Facilities | Compassion Care',
                  'Hospital discharge, dialysis and facility transportation referrals in Dallas–Fort Worth. Discharge planners and case managers: refer a ride or call 214-566-3869.',
-                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / For facilities</nav><p class="eyebrow">HOSPITALS · DIALYSIS CENTERS · SENIOR LIVING</p>'
+                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / For facilities</nav>'
                  '<h1>A transportation partner for your patients and residents</h1><p class="lead">Discharge planners, case managers, social workers and facility coordinators can refer non-emergency rides in one step.</p>'
                  '<section><h2>What we handle</h2><ul><li>Hospital discharges home or to a care facility</li><li>Recurring dialysis and therapy schedules</li><li>Doctor and specialist appointments for residents</li><li>Wheelchair and ambulatory passengers</li></ul></section>'
                  '<section><h2>How referrals work</h2><p>Send the passenger’s trip details below or call 214-566-3869. The team reviews mobility needs, vehicle suitability and timing, then confirms directly with you. Please leave out diagnoses, medical records and insurance numbers.</p></section>'
@@ -115,7 +115,7 @@ for en, es in [('Ambulatory transportation', 'Transporte ambulatorio'), ('Wheelc
     es_form = es_form.replace(f'<option>{en}</option>', f'<option value="{en}">{es}</option>')
 urls.append(page('/es/', 'Transporte Médico No Urgente en Dallas–Fort Worth | Compassion Care',
                  'Transporte médico no urgente en Dallas–Fort Worth: silla de ruedas, citas médicas, diálisis y altas hospitalarias. Llame al 214-566-3869.',
-                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">English</a> / Español</nav><p class="eyebrow">DALLAS–FORT WORTH</p>'
+                 '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">English</a> / Español</nav>'
                  '<h1>Transporte médico no urgente</h1><p class="lead">Viajes en silla de ruedas y ambulatorios a hospitales, clínicas, diálisis y centros de cuidado. Llame al <a href="tel:+12145663869">214-566-3869</a>.</p>'
                  '<section class="trip-checklist"><h2>Nuestros servicios</h2><ul><li>Transporte en silla de ruedas</li><li>Transporte ambulatorio (con bastón o andadera)</li><li>Altas hospitalarias</li><li>Citas médicas y de especialistas</li><li>Diálisis y viajes recurrentes</li><li>Rehabilitación y terapia</li><li>Residencias y asilos</li></ul></section>'
                  '<section><h2>Cómo pedir un viaje</h2><p>Envíe los detalles abajo o llame. El equipo revisa la movilidad, el vehículo y la disponibilidad, y le confirma directamente. Una solicitud no confirma el viaje hasta que el equipo responda.</p></section>'
