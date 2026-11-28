@@ -180,3 +180,4 @@ h1,h2,h3,.cinema-hero h1,.service-title,.footer-name,.footer-slogan,.service-rec
 @media(max-width:700px){.cinema-hero h1{font-size:clamp(62px,16vw,112px);line-height:1.02}.button{font-size:19px}.service-index a{font-size:16px}.menu-toggle{font-size:17px}#assistant-dock .reception-launcher{font-size:17px}.service-recap li{font-size:clamp(25px,6.3vw,33px)}}
 
 .care-conversation{max-height:240px;overflow-y:auto;overscroll-behavior:contain;margin:1rem 0}.care-message{padding:.8rem 1rem;border-radius:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.care-user{background:rgba(128,210,205,.12)}.care-agent{background:rgba(161,130,203,.13)}.voice-controls{flex-wrap:wrap}.voice-controls button{min-height:44px}#reception-panel [hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

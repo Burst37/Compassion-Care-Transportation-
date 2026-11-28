@@ -75,9 +75,9 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
    field.value=/recurr|repeat|weekly|dialysis/.test(v)?'Recurring schedule':/return|round/.test(v)?'Return ride needed':'One way';
    filled.push('journey');
   }
-  $('request-status').textContent='Your assistant prepared a draft. Review the details, then use Review ride request. Nothing has been sent or booked.';
+  $('request-status').textContent='Your assistant prepared a draft. Review the details, then tap Send ride request. Nothing has been sent or booked yet.';
   $('request-summary').hidden=true;$('email-request').hidden=true;review.hidden=false;
-  return JSON.stringify({success:true,filled,message:'The local draft is ready to review. No email has been sent and no ride has been confirmed. Use Review your ride draft, then Review ride request and Email this request.'});
+  return JSON.stringify({success:true,filled,message:'The local draft is ready to review. No email has been sent and no ride has been confirmed. Ask the visitor to review the draft and tap Send ride request.'});
  }
  async function connect(withVoice) {
   if(session)return session;

@@ -36,15 +36,22 @@ document.addEventListener('visibilitychange',()=>{films.forEach(sync);syncStory(
 updateMotion();
 document.querySelectorAll('.request-service').forEach(a=>a.addEventListener('click',()=>{const service=document.querySelector('#service');if(service)service.value=a.dataset.service;else sessionStorage.setItem('requested-service',a.dataset.service);}));
 const service=document.querySelector('#service');if(service){const prior=sessionStorage.getItem('requested-service');if(prior){service.value=prior;sessionStorage.removeItem('requested-service');}}
-document.querySelector('#ride-form')?.addEventListener('submit',e=>{
+document.querySelector('#ride-form')?.addEventListener('submit',async e=>{
  e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;
+ const es=document.documentElement.lang==='es',status=document.querySelector('#request-status');
  const d=new FormData(form),arrival=new Date(d.get('arrival'));
- if(arrival<=new Date()){document.querySelector('#request-status').textContent='Please choose a future arrival time.';return;}
- const text=['Compassion Care Transport ride request','Name: '+d.get('passenger-name'),'Phone: '+d.get('contact-phone'),d.get('service'),'Pickup: '+d.get('pickup'),'Destination: '+d.get('destination'),'Required arrival: '+d.get('arrival'),'Journey: '+d.get('return'),'Access needs: '+(d.get('needs')||'Not supplied')].join('\n');
+ if(arrival<=new Date()){status.textContent=es?'Elija una hora de llegada futura.':'Please choose a future arrival time.';return;}
+ const text=['Compassion Care Transport ride request','Name: '+d.get('passenger-name'),'Phone: '+d.get('contact-phone'),d.get('service'),'Pickup: '+d.get('pickup'),'Destination: '+d.get('destination'),'Required arrival: '+d.get('arrival'),'Journey: '+d.get('return'),'Access needs: '+(d.get('needs')||'Not supplied'),...(d.get('facility')?['Facility: '+d.get('facility'),'Role: '+(d.get('role')||'')]:[])].join('\n');
+ const button=form.querySelector('button[type=submit]');button.disabled=true;status.textContent=es?'Enviando…':'Sending…';
+ try{
+  const r=await fetch('/api/ride-request/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(d),lang:es?'es':'en'})});
+  if(r.ok){form.reset();window.va?.('event',{name:'ride_request_sent'});status.textContent=es?'Solicitud enviada. Nuestro equipo le llamará para confirmar. Su viaje se confirma solo cuando el equipo responde.':'Request sent. Our team will call you to confirm. Your ride is confirmed only after the team responds.';return;}
+ }catch{}finally{button.disabled=false;}
  document.querySelector('#request-summary').textContent=text;document.querySelector('#request-summary').hidden=false;
  const email=document.querySelector('#email-request');email.href='mailto:Compassioncaretransport@yahoo.com?subject='+encodeURIComponent('Ride request — '+d.get('service'))+'&body='+encodeURIComponent(text);email.hidden=false;
- document.querySelector('#request-status').textContent='Review your details below, then tap Email this request to send from your email app. Your ride is confirmed only after our team responds. You can also call 214-566-3869.';
+ status.textContent=es?'Revise sus datos y toque Enviar por correo, o llame al 214-566-3869.':'Review your details below, then tap Email this request to send from your email app. Your ride is confirmed only after our team responds. You can also call 214-566-3869.';
 });
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(a)window.va?.('event',{name:'call_click'});});
 if(window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   const media=gsap.matchMedia();
