@@ -17,16 +17,49 @@ SERVICES = [('wheelchair-transportation', 'Wheelchair transportation'), ('ambula
 
 # Facts kept to geography; trips are always confirmed by the team, so no city is promised.
 CITIES = [
-    ('dallas', 'Dallas', 'Dallas County', 'the Southwestern Medical District, Uptown, Oak Cliff, Lake Highlands and North Dallas', ['Irving', 'Garland', 'Mesquite']),
-    ('fort-worth', 'Fort Worth', 'Tarrant County', 'the Fort Worth Medical District near downtown, the Near Southside, Alliance and west Fort Worth', ['Arlington', 'Grand Prairie']),
-    ('arlington', 'Arlington', 'Tarrant County', 'central and south Arlington, the entertainment district and the I-20 corridor', ['Grand Prairie', 'Fort Worth', 'Dallas']),
-    ('plano', 'Plano', 'Collin County', 'east, west and Legacy-area Plano along the Dallas North Tollway and US-75', ['Frisco', 'McKinney', 'Dallas']),
-    ('irving', 'Irving', 'Dallas County', 'Las Colinas, Valley Ranch and south Irving', ['Dallas', 'Grand Prairie']),
-    ('garland', 'Garland', 'Dallas County', 'neighborhoods across Garland along I-635 and the President George Bush Turnpike', ['Dallas', 'Mesquite', 'Plano']),
-    ('grand-prairie', 'Grand Prairie', 'Dallas and Tarrant counties', 'Grand Prairie between Dallas and Arlington along I-20 and I-30', ['Arlington', 'Irving', 'Dallas']),
-    ('mesquite', 'Mesquite', 'Dallas County', 'Mesquite along I-635, I-30 and US-80', ['Dallas', 'Garland']),
-    ('frisco', 'Frisco', 'Collin and Denton counties', 'Frisco along the Dallas North Tollway and SH-121', ['Plano', 'McKinney']),
-    ('mckinney', 'McKinney', 'Collin County', 'historic downtown McKinney and the US-75 and SH-121 corridors', ['Plano', 'Frisco']),
+    # (slug, name, counties, where pickups happen, nearby cities); first county groups the hub list.
+    ('dallas', 'Dallas', 'Dallas County', 'the Southwestern Medical District, Uptown, Oak Cliff, Lake Highlands and North Dallas', ['Irving', 'Garland', 'Duncanville']),
+    ('irving', 'Irving', 'Dallas County', 'Las Colinas, Valley Ranch and south Irving', ['Dallas', 'Coppell', 'Grand Prairie']),
+    ('garland', 'Garland', 'Dallas County', 'Garland along I-635 and the President George Bush Turnpike', ['Rowlett', 'Mesquite', 'Richardson']),
+    ('mesquite', 'Mesquite', 'Dallas County', 'Mesquite along I-635, I-30 and US-80', ['Balch Springs', 'Garland', 'Forney']),
+    ('grand-prairie', 'Grand Prairie', 'Dallas and Tarrant counties', 'Grand Prairie between Dallas and Arlington along I-20 and I-30', ['Arlington', 'Irving', 'Cedar Hill']),
+    ('cedar-hill', 'Cedar Hill', 'Dallas and Ellis counties', 'Cedar Hill along US-67', ['Duncanville', 'DeSoto', 'Grand Prairie']),
+    ('duncanville', 'Duncanville', 'Dallas County', 'Duncanville along I-20 and US-67', ['Cedar Hill', 'DeSoto', 'Dallas']),
+    ('desoto', 'DeSoto', 'Dallas County', 'DeSoto along I-35E', ['Cedar Hill', 'Lancaster', 'Duncanville']),
+    ('lancaster', 'Lancaster', 'Dallas County', 'Lancaster along I-35E and I-20', ['DeSoto', 'Dallas', 'Waxahachie']),
+    ('richardson', 'Richardson', 'Dallas and Collin counties', 'Richardson along US-75 and the President George Bush Turnpike', ['Plano', 'Garland', 'Dallas']),
+    ('carrollton', 'Carrollton', 'Dallas, Denton and Collin counties', 'Carrollton along I-35E and the President George Bush Turnpike', ['Farmers Branch', 'Coppell', 'Lewisville']),
+    ('farmers-branch', 'Farmers Branch', 'Dallas County', 'Farmers Branch along I-635 and I-35E', ['Carrollton', 'Dallas', 'Irving']),
+    ('coppell', 'Coppell', 'Dallas and Denton counties', 'Coppell near SH-121 and I-635', ['Irving', 'Carrollton', 'Grapevine']),
+    ('rowlett', 'Rowlett', 'Dallas and Rockwall counties', 'Rowlett along the President George Bush Turnpike and I-30', ['Garland', 'Rockwall', 'Wylie']),
+    ('balch-springs', 'Balch Springs', 'Dallas County', 'Balch Springs along I-635 and I-20', ['Mesquite', 'Dallas']),
+    ('fort-worth', 'Fort Worth', 'Tarrant County', 'the Fort Worth Medical District near downtown, the Near Southside, Alliance and west Fort Worth', ['Arlington', 'Haltom City', 'Burleson']),
+    ('arlington', 'Arlington', 'Tarrant County', 'central and south Arlington, the entertainment district and the I-20 corridor', ['Grand Prairie', 'Mansfield', 'Fort Worth']),
+    ('mansfield', 'Mansfield', 'Tarrant, Johnson and Ellis counties', 'Mansfield along US-287', ['Arlington', 'Burleson', 'Grand Prairie']),
+    ('euless', 'Euless', 'Tarrant County', 'Euless along SH-183 and SH-121', ['Bedford', 'Grapevine', 'Hurst']),
+    ('bedford', 'Bedford', 'Tarrant County', 'Bedford along SH-183', ['Euless', 'Hurst', 'North Richland Hills']),
+    ('hurst', 'Hurst', 'Tarrant County', 'Hurst along SH-183 and I-820', ['Bedford', 'Euless', 'North Richland Hills']),
+    ('north-richland-hills', 'North Richland Hills', 'Tarrant County', 'North Richland Hills along I-820', ['Haltom City', 'Hurst', 'Keller']),
+    ('haltom-city', 'Haltom City', 'Tarrant County', 'Haltom City along I-820', ['Fort Worth', 'North Richland Hills']),
+    ('grapevine', 'Grapevine', 'Tarrant County', 'Grapevine along SH-114 and SH-121', ['Southlake', 'Coppell', 'Euless']),
+    ('southlake', 'Southlake', 'Tarrant County', 'Southlake along SH-114', ['Grapevine', 'Keller']),
+    ('keller', 'Keller', 'Tarrant County', 'Keller along US-377', ['North Richland Hills', 'Southlake', 'Fort Worth']),
+    ('plano', 'Plano', 'Collin County', 'east, west and Legacy-area Plano along the Dallas North Tollway and US-75', ['Richardson', 'Allen', 'Frisco']),
+    ('frisco', 'Frisco', 'Collin and Denton counties', 'Frisco along the Dallas North Tollway and SH-121', ['Plano', 'The Colony', 'Little Elm']),
+    ('mckinney', 'McKinney', 'Collin County', 'historic downtown McKinney and the US-75 and SH-121 corridors', ['Allen', 'Frisco', 'Plano']),
+    ('allen', 'Allen', 'Collin County', 'Allen along US-75', ['Plano', 'McKinney', 'Wylie']),
+    ('wylie', 'Wylie', 'Collin County', 'Wylie along SH-78', ['Allen', 'Rowlett', 'Garland']),
+    ('denton', 'Denton', 'Denton County', 'Denton along I-35E, I-35W and US-380', ['Lewisville', 'Little Elm', 'Flower Mound']),
+    ('lewisville', 'Lewisville', 'Denton County', 'Lewisville along I-35E', ['Flower Mound', 'Carrollton', 'The Colony']),
+    ('flower-mound', 'Flower Mound', 'Denton County', 'Flower Mound along FM 2499', ['Lewisville', 'Grapevine', 'Coppell']),
+    ('the-colony', 'The Colony', 'Denton County', 'The Colony along SH-121', ['Frisco', 'Lewisville', 'Little Elm']),
+    ('little-elm', 'Little Elm', 'Denton County', 'Little Elm along US-380', ['Frisco', 'The Colony', 'Denton']),
+    ('waxahachie', 'Waxahachie', 'Ellis County', 'Waxahachie along I-35E and US-287', ['Lancaster', 'DeSoto', 'Cedar Hill']),
+    ('rockwall', 'Rockwall', 'Rockwall County', 'Rockwall along I-30', ['Rowlett', 'Forney', 'Garland']),
+    ('forney', 'Forney', 'Kaufman County', 'Forney along US-80', ['Mesquite', 'Rockwall']),
+    ('burleson', 'Burleson', 'Johnson and Tarrant counties', 'Burleson along I-35W', ['Fort Worth', 'Mansfield', 'Cleburne']),
+    ('cleburne', 'Cleburne', 'Johnson County', 'Cleburne along US-67', ['Burleson', 'Mansfield']),
+    ('weatherford', 'Weatherford', 'Parker County', 'Weatherford along I-20', ['Fort Worth']),
 ]
 slug = lambda name: next(c[0] for c in CITIES if c[1] == name)
 
@@ -63,7 +96,7 @@ for key, name, county, areas, near in CITIES:
     nearby = ', '.join(f'<a href="/dallas-fort-worth/{slug(n)}/">{n}</a>' for n in near)
     main = (f'<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/dallas-fort-worth/">Service area</a></nav>'
             f'<h1>Non-emergency medical transportation in {name}</h1>'
-            f'<p class="lead">Wheelchair and ambulatory rides from {name} homes to hospitals, clinics, dialysis centers and care facilities. Serving {name} and {county}. Call <a href="tel:+12145663869">214-566-3869</a>.</p>'
+            f'<p class="lead">Wheelchair and ambulatory rides from {name} homes to hospitals, clinics, dialysis centers and care facilities. Serving {name} in {county}. Call <a href="tel:+12145663869">214-566-3869</a>.</p>'
             f'<section><h2>Rides across {name}</h2><p>Compassion Care Transport plans non-emergency trips for passengers in {areas}. Pickups and drop-offs can be at a home, hospital, clinic, doctor’s office, nursing home or assisted living community. Share both addresses and the team will confirm availability, vehicle suitability and assistance for your trip.</p></section>'
             f'<section class="trip-checklist"><h2>Transportation for {name} passengers</h2><ul>{links}</ul></section>'
             f'<section><h2>Recurring and return rides</h2><p>Dialysis, therapy and follow-up visits often repeat each week. Ask about a recurring schedule and a return ride when you request your first trip, so the team can plan the full journey.</p></section>'
@@ -76,12 +109,15 @@ for key, name, county, areas, near in CITIES:
     urls.append(page(path, f'Medical Transportation in {name}, TX | Compassion Care',
                      f'Non-emergency wheelchair and ambulatory transportation in {name}, TX for appointments, dialysis and hospital discharge. Call 214-566-3869.', main, schema))
 
-hub = ''.join(f'<li><a href="/dallas-fort-worth/{c[0]}/">{c[1]}</a> <span class="caption">{c[2]}</span></li>' for c in CITIES)
+groups = {}
+for c in CITIES:
+    groups.setdefault(c[2].split(' and ')[0].split(',')[0].replace(' counties', '').replace(' County', '') + ' County', []).append(c)
+hub = ''.join(f'<section class="trip-checklist"><h2>{g}</h2><ul>' + ''.join(f'<li><a href="/dallas-fort-worth/{c[0]}/">{c[1]}</a></li>' for c in cs) + '</ul></section>' for g, cs in groups.items())
 urls.append(page('/dallas-fort-worth/', 'Dallas–Fort Worth Service Area | Compassion Care Transport',
                  'Cities served by Compassion Care non-emergency medical transportation across Dallas–Fort Worth. Call 214-566-3869 to confirm your pickup.',
                  '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Service area</nav>'
                  '<h1>Medical transportation across Dallas–Fort Worth</h1><p class="lead">Non-emergency wheelchair and ambulatory rides in these communities and the areas around them. Don’t see your city? Call 214-566-3869; the team reviews every pickup.</p>'
-                 f'<section class="trip-checklist"><h2>Cities we serve</h2><ul>{hub}</ul></section>{FORM}',
+                 f'{hub}{FORM}',
                  {'@context': 'https://schema.org', '@graph': [{**ORG, 'areaServed': [{'@type': 'City', 'name': c[1] + ', Texas'} for c in CITIES]}, crumbs(('Home', '/'), ('Service area', '/dallas-fort-worth/'))]}))
 
 # Facility referral page: same form plus facility and role, so staff referrals are flagged in the email.
