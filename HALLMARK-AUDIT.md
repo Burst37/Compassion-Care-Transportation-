@@ -23,3 +23,13 @@ Run on 2026-11-28 with `sloplint.mjs --genre editorial`. The browser-render step
 
 ## Recommendation
 For the "looks designed, not generated" finish, the next step is `/hallmark redesign dist/ (restyle)`: keep the layout and content, and replace the gradient, colours, fonts and labels with one tokenised system. It touches every page, so it needs the owner's approval first.
+
+## Restyle applied (same day, owner approved)
+`scripts/restyle.py` (run once) plus small manual fixes. Result: `style.css` now passes with 0 FAIL (it had 211).
+- Purple removed: every purple hue was moved to the brand teal, so there are no purple-to-blue gradients left.
+- Fonts: Melodrama for headings and Satoshi for body. Removed the leftover families, including the unused Clash Display file.
+- Labels are sentence case with no letter-spacing. Removed 23 eyebrow labels that repeated the heading below them, which also fixes the label that overlapped the logo in the hero.
+- 145 colour literals lifted into `:root` tokens, and spacing snapped to the 4px scale and its tokens.
+- Glass header blur, hover image zoom, the button hover lift and the side-stripe border are gone. The first service image now loads with high priority.
+
+Still open, because they're content decisions: about 2,500 words on the homepage (Hallmark's target is 450), the "Dallas–Fort Worth" dash, two container widths and five different column gaps.
