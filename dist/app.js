@@ -60,7 +60,7 @@ if(window.gsap&&window.ScrollTrigger){
     document.querySelectorAll('.service-heading').forEach(el=>gsap.from(el,{opacity:0,y:48,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'clamp(top 94%)',once:true}}));
   });
   media.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)',()=>{
-    document.querySelectorAll('.service-chapter .film-video,.hero-backdrop .film-video').forEach(el=>gsap.fromTo(el,{yPercent:-3,scale:1.08},{yPercent:3,scale:1.08,ease:'none',scrollTrigger:{trigger:el.closest('.service-chapter,.cinema-hero'),start:'top bottom',end:'bottom top',scrub:1.1}}));
+    document.querySelectorAll('.hero-backdrop .film-video').forEach(el=>gsap.fromTo(el,{yPercent:-3,scale:1.08},{yPercent:3,scale:1.08,ease:'none',scrollTrigger:{trigger:el.closest('.service-chapter,.cinema-hero'),start:'top bottom',end:'bottom top',scrub:1.1}}));
   });
   document.querySelectorAll('.service-disclosure').forEach(el=>el.addEventListener('toggle',()=>{
     if(el.open&&!reduced.matches)gsap.from(el.querySelector('.service-detail'),{opacity:0,y:12,duration:.3,ease:'power2.out',clearProps:'all'});
@@ -118,3 +118,20 @@ document.head.appendChild(s);
 const t=document.getElementById('voice-toggle');if(t){t.setAttribute('aria-label','Talk with Pamela. Tap to start or stop.');}
 const q=document.getElementById('service-question');if(q)q.placeholder='Or type here…';
 const b=document.querySelector('#service-help button[type=submit]');if(b)b.textContent='Send';}catch(e){}})();
+
+// Chapter transitions: each film opens from a framed window as it scrolls in and recedes as the next arrives.
+// clip-path + transform/opacity only; reduced-motion users get the static page.
+if(window.gsap&&window.ScrollTrigger){
+ gsap.matchMedia().add({desk:'(min-width: 961px) and (prefers-reduced-motion: no-preference)',mob:'(max-width: 960px) and (prefers-reduced-motion: no-preference)'},ctx=>{
+  const k=ctx.conditions.desk?1:.6;
+  document.querySelectorAll('.service-chapter').forEach(ch=>{
+   const film=ch.querySelector('summary .film');if(!film)return;
+   const media=film.querySelectorAll('img,video');
+   gsap.timeline({scrollTrigger:{trigger:ch,start:'top bottom',end:'top 30%',scrub:.8}})
+    .fromTo(film,{clipPath:`inset(${16*k}% ${12*k}% ${16*k}% ${12*k}% round 28px)`},{clipPath:'inset(0% 0% 0% 0% round 12px)',ease:'none'},0)
+    .fromTo(media,{scale:1+.22*k},{scale:1.02,ease:'none'},0);
+   gsap.timeline({scrollTrigger:{trigger:ch,start:'bottom 70%',end:'bottom top',scrub:.8}})
+    .to(film,{scale:1-.06*k,opacity:.35,ease:'none'},0);
+  });
+ });
+}
