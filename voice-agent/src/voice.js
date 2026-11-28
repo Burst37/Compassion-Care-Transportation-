@@ -175,4 +175,4 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
  setStatus('Talk with Pamela, or type your question below.');controls();
  return {end,prefill,connect,submitRequest};
 }
-if(typeof document!=='undefined')mountAssistant();
+if(typeof document!=="undefined")window.carePamela=mountAssistant();

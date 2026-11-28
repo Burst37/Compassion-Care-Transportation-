@@ -190,3 +190,4 @@ h1,h2,h3,.cinema-hero h1,.service-title,.footer-name,.footer-slogan,.service-rec
 .hero,.mission .container,.planning-grid,.questions,.request-grid,.service-disclosure>summary,.service-detail,.footer{column-gap:var(--space-2xl)}
 .button.button-ghost{background:transparent;color:inherit;border-color:currentColor}
 .button.button-ghost:hover{background:var(--color-paper);color:var(--color-ink);border-color:var(--color-paper)}
+#assistant-dock{display:none!important}
