@@ -135,3 +135,4 @@ if(window.gsap&&window.ScrollTrigger){
   });
  });
 }
+document.querySelector('.talk-pamela')?.addEventListener('click',()=>document.querySelector('.reception-launcher')?.click());

@@ -62,3 +62,11 @@ test('backend checks origin/method, keeps secret private, reports permission blo
  assert.equal(res.code,503);assert.equal(res.body.code,'VOICE_PERMISSION_REQUIRED');assert.ok(!JSON.stringify(res.body).includes('test-secret'));
  global.fetch=old;delete process.env.ELEVENLABS_API_KEY;
 });
+test('voice booking sends only after confirmation, with a complete future trip',async()=>{
+ const calls=[];const a=setup({request:async(url,o)=>{calls.push([url,JSON.parse(o.body)]);return {ok:true,json:async()=>({ok:true})};}});
+ assert.equal(JSON.parse(await a.submitRequest({})).sent,false);
+ assert.equal(JSON.parse(await a.submitRequest({confirmed:true})).sent,false);assert.equal(calls.length,0);
+ a.prefill({name:'Test Rider',phone:'214-555-0100',pickup:'Dallas',destination:'Clinic',service:'Wheelchair transportation',arrival:'2031-01-02T09:00'});
+ const r=JSON.parse(await a.submitRequest({confirmed:true}));
+ assert.equal(r.sent,true);assert.equal(calls[0][0],'/api/ride-request/');assert.equal(calls[0][1]['passenger-name'],'Test Rider');await a.end();
+});

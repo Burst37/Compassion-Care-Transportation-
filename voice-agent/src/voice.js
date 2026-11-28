@@ -77,7 +77,20 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
   }
   $('request-status').textContent='Your assistant prepared a draft. Review the details, then tap Send ride request. Nothing has been sent or booked yet.';
   $('request-summary').hidden=true;$('email-request').hidden=true;review.hidden=false;
-  return JSON.stringify({success:true,filled,message:'The local draft is ready to review. No email has been sent and no ride has been confirmed. Ask the visitor to review the draft and tap Send ride request.'});
+  return JSON.stringify({success:true,filled,message:'Draft filled on the page. Nothing is sent yet. Read the key details back; when the visitor says yes, call submit_ride_request with confirmed true.'});
+ }
+ async function submitRequest(details={}) {
+  const target=$('ride-form');
+  if(!target)return JSON.stringify({sent:false,message:'This page has no ride form. Ask the visitor to call 214-566-3869.'});
+  if(details.confirmed!==true)return JSON.stringify({sent:false,message:'Read the details back and get a clear yes before sending.'});
+  if(!target.checkValidity()){const missing=[...target.elements].filter(e=>e.required&&!e.value).map(e=>e.name);return JSON.stringify({sent:false,missing,message:'Ask for the missing details first, then prepare the request again.'});}
+  if(new Date($('arrival').value)<=new Date())return JSON.stringify({sent:false,message:'The arrival time is in the past. Ask for a future date and time.'});
+  try{
+   const r=await request('/api/ride-request/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new window.FormData(target)),lang:document.documentElement.lang==='es'?'es':'en'})});
+   if(r.ok){target.reset();$('request-status').textContent='Request sent. Our team will call you to confirm. Your ride is confirmed only after the team responds.';window.va?.('event',{name:'ride_request_sent_voice'});return JSON.stringify({sent:true,message:'Sent to the team. Tell the visitor the team will call them back to confirm; it is not booked yet.'});}
+  }catch{}
+  target.requestSubmit?.();
+  return JSON.stringify({sent:false,message:'Sending failed. The form now shows an Email this request button; ask the visitor to tap it, or call 214-566-3869.'});
  }
  async function connect(withVoice) {
   if(session)return session;
@@ -94,7 +107,7 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
    const created=await startSession({
     signedUrl:data.signed_url,connectionType:'websocket',textOnly:!withVoice,
     overrides:{conversation:{textOnly:!withVoice}},
-    clientTools:{prepare_ride_request:prefill},
+    clientTools:{prepare_ride_request:prefill,submit_ride_request:submitRequest},
     onMessage:({message,role,source,event_id})=>{
      if(current!==generation)return;
      addMessage(role==='user'||source==='user'?'user':'agent',message,event_id);touch();
@@ -155,6 +168,6 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
  document.addEventListener('visibilitychange',()=>{if(document.hidden)end('Conversation paused while this page is in the background.');});
  window.addEventListener('pagehide',()=>end());
  setStatus('Talk with Pamela, or type your question below.');controls();
- return {end,prefill,connect};
+ return {end,prefill,connect,submitRequest};
 }
 if(typeof document!=='undefined')mountAssistant();
