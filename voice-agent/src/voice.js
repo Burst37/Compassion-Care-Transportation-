@@ -106,8 +106,8 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
    if(!response.ok)throw new Error(data.error||'The assistant is temporarily unavailable. Please call 214-566-3869.');
    if(current!==generation)return null;
    const transport=withVoice&&data.conversation_token?{conversationToken:data.conversation_token,connectionType:'webrtc'}:{signedUrl:data.signed_url,connectionType:'websocket'};
-   const created=await startSession({
-    ...transport,textOnly:!withVoice,
+   const open=t=>startSession({
+    ...t,textOnly:!withVoice,
     overrides:{conversation:{textOnly:!withVoice}},
     clientTools:{prepare_ride_request:prefill,submit_ride_request:submitRequest},
     onMessage:({message,role,source,event_id})=>{
@@ -129,6 +129,8 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
      end('The connection stopped. Please try again or call 214-566-3869.');
     }
    });
+   // Some networks block WebRTC; fall back to the websocket path rather than failing.
+   let created;try{created=await open(transport);}catch(e){if(transport.connectionType!=='webrtc'||current!==generation)throw e;console.warn('WebRTC unavailable, using websocket');created=await open({signedUrl:data.signed_url,connectionType:'websocket'});}
    if(current!==generation){await created.endSession();return null;}
    session=created;touch();
    // Recover prior context only when switching/reconnecting; a live session retains its own history.
