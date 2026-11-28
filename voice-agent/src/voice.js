@@ -83,6 +83,7 @@ export function mountAssistant({startSession=Conversation.startSession,request=f
   const target=$('ride-form');
   if(!target)return JSON.stringify({sent:false,message:'This page has no ride form. Ask the visitor to call 214-566-3869.'});
   if(details.confirmed!==true)return JSON.stringify({sent:false,message:'Read the details back and get a clear yes before sending.'});
+  if(['name','phone','service','pickup','destination','arrival','journey','needs'].some(k=>details[k]))prefill(details);
   if(!target.checkValidity()){const missing=[...target.elements].filter(e=>e.required&&!e.value).map(e=>e.name);return JSON.stringify({sent:false,missing,message:'Ask for the missing details first, then prepare the request again.'});}
   if(new Date($('arrival').value)<=new Date())return JSON.stringify({sent:false,message:'The arrival time is in the past. Ask for a future date and time.'});
   try{

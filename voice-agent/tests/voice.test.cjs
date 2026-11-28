@@ -70,3 +70,8 @@ test('voice booking sends only after confirmation, with a complete future trip',
  const r=JSON.parse(await a.submitRequest({confirmed:true}));
  assert.equal(r.sent,true);assert.equal(calls[0][0],'/api/ride-request/');assert.equal(calls[0][1]['passenger-name'],'Test Rider');await a.end();
 });
+test('voice booking can carry the trip details itself',async()=>{
+ const calls=[];const a=setup({request:async(url,o)=>{calls.push(JSON.parse(o.body));return {ok:true,json:async()=>({ok:true})};}});
+ const r=JSON.parse(await a.submitRequest({confirmed:true,name:'Lisa Carver',phone:'972-555-0184',service:'Hospital discharges',pickup:'Baylor University Medical Center',destination:'Garland',arrival:'2031-01-02T11:00'}));
+ assert.equal(r.sent,true);assert.equal(calls[0].pickup,'Baylor University Medical Center');await a.end();
+});
