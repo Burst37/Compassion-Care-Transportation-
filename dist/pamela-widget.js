@@ -1,5 +1,4 @@
-// Pamela voice, same recipe as the working Brooks Insurance site: mic first, then a WebRTC session
-// with the same ElevenLabs client version (0.16.0). Our ride tools plug in as client tools.
+// Pamela's live voice on Gemini Live. Ride form tools run here in the page.
 (function(){
  const css=document.createElement('style');css.textContent=`
  .pam{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:var(--space-sm);max-width:min(420px,calc(100vw - 32px));padding:var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-paper);color:var(--color-ink);box-shadow:0 8px 32px #01285740;font:500 15px/1.35 var(--font-body)}
@@ -57,6 +56,64 @@
  const films=()=>[...document.querySelectorAll('video')];let paused=[];
  const quiet=()=>{paused=films().filter(v=>!v.paused);paused.forEach(v=>v.pause());};
  const resume=()=>{paused.forEach(v=>v.play().catch(()=>{}));paused=[];};
+
+ // Gemini Live (native audio), same approach as the Private Nightclub concierge: one model hears
+ // the caller and answers in its own voice. Mic goes up as 16 kHz PCM, her 24 kHz PCM plays back
+ // gaplessly, and playback stops the moment the caller talks over her.
+ const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);};
+ const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
+ const WORKLET="class R extends AudioWorkletProcessor{constructor(){super();this.b=new Int16Array(2048);this.n=0;this.e=0}process(i){const c=i[0]&&i[0][0];if(!c)return true;for(let k=0;k<c.length;k++){const s=Math.max(-1,Math.min(1,c[k]));this.e=Math.max(this.e*0.999,Math.abs(s));this.b[this.n++]=s<0?s*32768:s*32767;if(this.n===this.b.length){this.port.postMessage({pcm:this.b.slice(0),level:this.e});this.n=0}}return true}}registerProcessor('pcm-rec',R)";
+ const TOOLS={
+  prepare_ride_request:a=>JSON.parse(prefill(a)),
+  submit_ride_request:async a=>JSON.parse(await submitRequest(a)),
+  get_dfw_weather:()=>fetch('https://api.open-meteo.com/v1/forecast?latitude=32.78&longitude=-96.8&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America/Chicago&forecast_days=2').then(r=>r.json()),
+  get_dfw_sports:a=>fetch('/api/sports/?team='+encodeURIComponent(a.team||'all')).then(r=>r.json()),
+  get_drive_time:a=>fetch('/api/drive-time/?from='+encodeURIComponent(a.from||'')+'&to='+encodeURIComponent(a.to||'')).then(r=>r.json())
+ };
+ async function liveCall(cb){
+  const t=await fetch('/api/live-token/',{method:'POST'}).then(r=>r.ok?r.json():Promise.reject(new Error('token '+r.status)));
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const {GoogleGenAI,Modality}=await import('https://cdn.jsdelivr.net/npm/@google/genai@3.6.1/+esm');
+  const inCtx=new AudioContext({sampleRate:16000}),outCtx=new AudioContext({sampleRate:24000});
+  await inCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'})));
+  const src=inCtx.createMediaStreamSource(stream),rec=new AudioWorkletNode(inCtx,'pcm-rec');src.connect(rec);
+  const out=outCtx.createGain();out.connect(outCtx.destination);
+  let session=null,muted=false,level=0,next=0,playing=new Set(),closed=false,heard='',said='',mode='listening';
+  const setMode=m=>{if(m!==mode){mode=m;cb.onModeChange({mode});}};
+  const stopAudio=()=>{playing.forEach(s=>{try{s.stop()}catch{}});playing.clear();next=0;setMode('listening');};
+  const play=u8=>{const pcm=new Int16Array(u8.buffer,u8.byteOffset,u8.byteLength>>1),buf=outCtx.createBuffer(1,pcm.length,24000),ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;
+   const s=outCtx.createBufferSource();s.buffer=buf;s.connect(out);next=Math.max(next,outCtx.currentTime+0.04);s.start(next);next+=buf.duration;playing.add(s);setMode('speaking');
+   s.onended=()=>{playing.delete(s);if(!playing.size)setMode('listening');};};
+  const flushHeard=()=>{if(heard.trim())cb.onMessage({message:heard.trim(),source:'user'});heard='';};
+  const finish=()=>{if(closed)return;closed=true;stopAudio();rec.port.onmessage=null;stream.getTracks().forEach(x=>x.stop());inCtx.close();outCtx.close();try{session?.close()}catch{}cb.onDisconnect();};
+  async function onMsg(m){
+   const sc=m.serverContent;
+   if(sc){
+    if(sc.interrupted)stopAudio();
+    if(sc.inputTranscription?.text)heard+=sc.inputTranscription.text;
+    if(sc.outputTranscription?.text){flushHeard();said+=sc.outputTranscription.text;}
+    for(const p of sc.modelTurn?.parts||[])if(p.inlineData?.data){flushHeard();play(fromB64(p.inlineData.data));}
+    if(sc.turnComplete||sc.interrupted){flushHeard();if(said.trim())cb.onMessage({message:said.trim(),source:'ai'});said='';}
+   }
+   if(m.toolCall?.functionCalls?.length){
+    const functionResponses=await Promise.all(m.toolCall.functionCalls.map(async f=>{let response;try{response={result:await (TOOLS[f.name]||(()=>({error:'unknown tool'})))(f.args||{})};}catch(e){response={error:'That lookup failed right now.'};}return {id:f.id,name:f.name,response};}));
+    session?.sendToolResponse({functionResponses});
+   }
+  }
+  const ai=new GoogleGenAI({apiKey:t.token,httpOptions:{apiVersion:'v1alpha'}});
+  session=await ai.live.connect({model:t.model,config:{responseModalities:[Modality.AUDIO]},callbacks:{onopen:()=>{},onmessage:m=>{onMsg(m)},onerror:e=>{console.error('Pamela live:',e);cb.onError();},onclose:finish}});
+  rec.port.onmessage=e=>{level=e.data.level;if(!muted&&session&&!closed)session.sendRealtimeInput({audio:{data:b64(new Uint8Array(e.data.pcm.buffer)),mimeType:'audio/pcm;rate=16000'}});};
+  if(inCtx.state==='suspended')await inCtx.resume();if(outCtx.state==='suspended')await outCtx.resume();
+  cb.onConnect();
+  session.sendClientContent({turns:[{role:'user',parts:[{text:'(The caller just connected. Greet them.)'}]}],turnComplete:true});
+  return {
+   endSession:async()=>finish(),
+   sendUserMessage:text=>{stopAudio();session.sendClientContent({turns:[{role:'user',parts:[{text}]}],turnComplete:true});},
+   sendUserActivity:()=>{},
+   setMicMuted:v=>{muted=v;if(v)session.sendRealtimeInput({audioStreamEnd:true});}, // tells her the caller stopped talking, so a mute mid-sentence doesn't leave her waiting
+   getInputVolume:()=>level
+  };
+ }
  let convo=null,connecting=false;
  async function start(){
   if(convo){await convo.endSession();return;}
@@ -64,21 +121,13 @@
   connecting=true;setStatus('Connecting…');tabs?.postMessage('call');
   try{
    quiet();
-   (await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop()); // permission only: a held stream keeps the mic busy after the call
-   const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@0.16.0/+esm');
-   convo=await Conversation.startSession({
-    agentId:'agent_3901m8a0nma4fx9ahk0cvb4kaj8v', // public agent, allowed only from this site's address (ElevenLabs allowlist)
-    clientTools:{
-     prepare_ride_request:p=>prefill(p),
-     submit_ride_request:p=>submitRequest(p)
-    },
+   convo=await liveCall({
     onConnect:()=>{setStatus('Listening');bar.classList.add('live');btn.textContent='End';log.textContent='';panel.hidden=false;watchMic();},
     onDisconnect:()=>{convo=null;resume();bar.classList.remove('live');setStatus('Conversation ended');btn.textContent='Talk to Pamela';panel.hidden=true;clearInterval(micTimer);mic.setAttribute('aria-pressed','false');},
     onModeChange:({mode})=>setStatus(mode==='speaking'?'Pamela is speaking':'Listening'),
     onMessage:({message,source})=>{if(source==='ai')say.textContent=message;addLine(message,source!=='ai');},
     onError:()=>setStatus('Connection problem. Please call 214-566-3869.')
    });
-   convo.setVolume({volume:0.25}); // her voice renders ~8 dB hotter than a normal speaking level
   }catch(err){
    console.error('Pamela:',err);
    setStatus(err?.name==='NotAllowedError'?'Microphone access is needed to talk to Pamela':'Pamela isn’t available right now');
