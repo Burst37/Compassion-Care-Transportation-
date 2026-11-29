@@ -1,0 +1,40 @@
+// Mints a single-use Gemini Live token for Pamela. The browser never sees the API key;
+// model, voice, persona and tools are locked into the token so a tampered page can't change them.
+const {conversation_config:{agent}}=require('../server/agent-config.cjs');
+
+const MODEL=process.env.GEMINI_LIVE_MODEL||'gemini-3.8-live';
+const VOICE=process.env.GEMINI_VOICE||'Sulafat';
+const VOICE_STYLE=`YOUR VOICE (how you sound out loud, every turn):
+You are a Black American woman in your mid-40s, born and raised in Dallas, college educated, speaking from a quiet front office on an ordinary phone call. Your voice is warm, rich and grounded, in the lower-middle of a woman's range, never breathy, shrill or sing-song. You speak at a natural, easy conversational pace, a touch quicker than a narrator, and you speed up a little for simple things and slow down for addresses, times and anything a caller is worried about. Your diction is clear and educated with a light, natural Texas warmth in your vowels; no exaggerated drawl and no newscaster polish. You sound like you're smiling when you greet someone, calm and reassuring when they're stressed, and genuinely amused when something is funny, with an occasional soft laugh. Use the natural rhythm of real speech: brief thinking pauses, small "mm-hm"s and "okay"s while you listen, and contractions everywhere. Speak at an even, comfortable volume, as if the caller's ear is right by the phone: no projecting, no announcer voice, no whispering. Never sound like you're reading.`;
+const TOOLS=[{functionDeclarations:[
+ {name:'prepare_ride_request',description:'Prefill the website ride request form with details the visitor gave. Only a local draft; does not send, book or reserve.',parameters:{type:'OBJECT',properties:{name:{type:'STRING'},phone:{type:'STRING'},service:{type:'STRING',description:'One of the seven service names'},pickup:{type:'STRING'},destination:{type:'STRING'},arrival:{type:'STRING',description:'America/Chicago YYYY-MM-DDTHH:mm, only if unambiguous'},journey:{type:'STRING',description:'One-way, Return, or recurring pattern'},needs:{type:'STRING',description:'Mobility/access needs; no clinical information'}}}},
+ {name:'submit_ride_request',description:'Send the ride request to the team with every detail gathered. Only after reading details back and a clear yes. Does not book; the team calls back to confirm.',parameters:{type:'OBJECT',properties:{confirmed:{type:'BOOLEAN'},name:{type:'STRING'},phone:{type:'STRING'},service:{type:'STRING'},pickup:{type:'STRING'},destination:{type:'STRING'},arrival:{type:'STRING'},journey:{type:'STRING'},needs:{type:'STRING'}},required:['confirmed']}},
+ {name:'get_dfw_weather',description:'Current Dallas-Fort Worth weather and a two-day forecast, for small talk or when weather could affect a pickup.',parameters:{type:'OBJECT',properties:{}}},
+ {name:'get_dfw_sports',description:'Latest record, last result and next game for the Cowboys, Mavericks, Rangers or Stars. Never guess scores.',parameters:{type:'OBJECT',properties:{team:{type:'STRING',enum:['cowboys','mavericks','rangers','stars','all']}},required:['team']}},
+ {name:'get_drive_time',description:'Estimated drive time, miles and main roads between two DFW places. An estimate without traffic, never a pickup promise.',parameters:{type:'OBJECT',properties:{from:{type:'STRING'},to:{type:'STRING'}},required:['from','to']}}
+]}];
+const systemInstruction=`${agent.prompt.prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride.`;
+
+const buckets=new Map();
+function limited(ip){const now=Date.now(),b=(buckets.get(ip)||[]).filter(t=>now-t<3600e3);b.push(now);buckets.set(ip,b);return b.length>30;}
+
+module.exports=async(req,res)=>{
+ if(req.method!=='POST')return res.status(405).json({error:'POST only'});
+ let sameSite=false;try{sameSite=new URL(req.headers.origin).host===req.headers.host;}catch{}
+ if(!sameSite)return res.status(403).json({error:'Forbidden'});
+ if(limited(String(req.headers['x-forwarded-for']||'').split(',')[0]))return res.status(429).json({error:'Too many calls. Please call 214-566-3869.'});
+ const apiKey=process.env.GEMINI_API_KEY;
+ if(!apiKey)return res.status(503).json({error:'VOICE_NOT_CONFIGURED'});
+ try{
+  const now=Date.now();
+  // REST form of ai.authTokens.create (v1alpha) so the function needs no npm install.
+  const r=await fetch('https://generativelanguage.googleapis.com/v1alpha/auth_tokens',{method:'POST',headers:{'x-goog-api-key':apiKey,'Content-Type':'application/json'},signal:AbortSignal.timeout(10000),body:JSON.stringify({
+   uses:1,expireTime:new Date(now+30*60e3).toISOString(),newSessionExpireTime:new Date(now+60e3).toISOString(),
+   bidiGenerateContentSetup:{model:'models/'+MODEL,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}},systemInstruction:{parts:[{text:systemInstruction}],role:'user'},tools:TOOLS,inputAudioTranscription:{},outputAudioTranscription:{}}})});
+  const d=await r.json();
+  if(!r.ok||!d.name){console.error('live-token failed',r.status,d.error?.status,String(d.error?.message||'').slice(0,160));return res.status(502).json({error:'Voice is unavailable right now.'});}
+  res.setHeader('Cache-Control','no-store');
+  res.json({token:d.name,model:MODEL});
+ }catch(e){console.error('live-token failed',e?.status||'',String(e?.message||e).slice(0,200));res.status(502).json({error:'Voice is unavailable right now.'});}
+};
+module.exports.systemInstruction=systemInstruction;
