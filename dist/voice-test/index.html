@@ -10,7 +10,7 @@ async function talk(agentId,name){
  if(convo){await convo.endSession();convo=null;st.textContent='Ended';return;}
  st.textContent='Connecting '+name+'…';
  try{
-  await navigator.mediaDevices.getUserMedia({audio:true});
+  (await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop()); // permission only: a held stream keeps the mic busy after the call
   const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@0.16.0/+esm');
   convo=await Conversation.startSession({agentId,
    onConnect:()=>st.textContent=name+': listening',

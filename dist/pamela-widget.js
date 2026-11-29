@@ -47,7 +47,7 @@
   connecting=true;setStatus('Connecting…');tabs?.postMessage('call');
   try{
    quiet();
-   await navigator.mediaDevices.getUserMedia({audio:true});
+   (await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop()); // permission only: a held stream keeps the mic busy after the call
    const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@0.16.0/+esm');
    convo=await Conversation.startSession({
     agentId:'agent_3901m8a0nma4fx9ahk0cvb4kaj8v', // public agent, allowed only from this site's address (ElevenLabs allowlist)
