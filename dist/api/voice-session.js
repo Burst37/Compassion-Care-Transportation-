@@ -30,7 +30,7 @@ module.exports=async(req,res)=>{
   const agentId=await pending;
   const id=encodeURIComponent(agentId);
   // WebRTC token for voice (native call audio on phones); signed URL for typed chat.
-  const [data,rtc]=await Promise.all([provider('/v1/convai/conversation/get-signed-url?agent_id='+id,key),provider('/v1/convai/conversation/token?agent_id='+id,key).catch(()=>({}))]);
+  const [data,rtc]=await Promise.all([provider('/v1/convai/conversation/get-signed-url?agent_id='+id,key),provider('/v1/convai/conversation/token?agent_id='+id+'&source=js_sdk&version=0.16.0',key).catch(()=>({}))]);
   if(typeof data.signed_url!=='string')throw new Error('Missing signed URL');
   return res.json({signed_url:data.signed_url,...(typeof rtc.token==='string'?{conversation_token:rtc.token}:{})});
  }catch(e){
