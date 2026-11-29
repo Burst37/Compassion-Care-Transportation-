@@ -62,7 +62,6 @@
  // gaplessly, and playback stops the moment the caller talks over her.
  const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);};
  const fromB64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
- const WORKLET="class R extends AudioWorkletProcessor{constructor(){super();this.b=new Int16Array(2048);this.n=0;this.e=0}process(i){const c=i[0]&&i[0][0];if(!c)return true;for(let k=0;k<c.length;k++){const s=Math.max(-1,Math.min(1,c[k]));this.e=Math.max(this.e*0.999,Math.abs(s));this.b[this.n++]=s<0?s*32768:s*32767;if(this.n===this.b.length){this.port.postMessage({pcm:this.b.slice(0),level:this.e});this.n=0}}return true}}registerProcessor('pcm-rec',R)";
  const TOOLS={
   prepare_ride_request:a=>JSON.parse(prefill(a)),
   submit_ride_request:async a=>JSON.parse(await submitRequest(a)),
@@ -72,20 +71,17 @@
  };
  async function liveCall(cb){
   const t=await fetch('/api/live-token/',{method:'POST'}).then(r=>r.ok?r.json():Promise.reject(new Error('token '+r.status)));
-  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
   const {GoogleGenAI,Modality}=await import('https://cdn.jsdelivr.net/npm/@google/genai@3.6.1/+esm');
-  const inCtx=new AudioContext({sampleRate:16000}),outCtx=new AudioContext({sampleRate:24000});
-  await inCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'})));
-  const src=inCtx.createMediaStreamSource(stream),rec=new AudioWorkletNode(inCtx,'pcm-rec');src.connect(rec);
-  const out=outCtx.createGain();out.connect(outCtx.destination);
+  let inCtx=null,outCtx=null,src=null,rec=null;
   let session=null,muted=false,level=0,next=0,playing=new Set(),closed=false,heard='',said='',mode='listening';
   const setMode=m=>{if(m!==mode){mode=m;cb.onModeChange({mode});}};
   const stopAudio=()=>{playing.forEach(s=>{try{s.stop()}catch{}});playing.clear();next=0;setMode('listening');};
-  const play=u8=>{const pcm=new Int16Array(u8.buffer,u8.byteOffset,u8.byteLength>>1),buf=outCtx.createBuffer(1,pcm.length,24000),ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;
-   const s=outCtx.createBufferSource();s.buffer=buf;s.connect(out);next=Math.max(next,outCtx.currentTime+0.04);s.start(next);next+=buf.duration;playing.add(s);setMode('speaking');
+  const play=u8=>{if(!outCtx)return;const pcm=new Int16Array(u8.buffer,u8.byteOffset,u8.byteLength>>1),buf=outCtx.createBuffer(1,pcm.length,24000),ch=buf.getChannelData(0);for(let i=0;i<pcm.length;i++)ch[i]=pcm[i]/32768;
+   const s=outCtx.createBufferSource();s.buffer=buf;s.connect(outCtx.destination);next=Math.max(next,outCtx.currentTime+0.04);s.start(next);next+=buf.duration;playing.add(s);setMode('speaking');
    s.onended=()=>{playing.delete(s);if(!playing.size)setMode('listening');};};
   const flushHeard=()=>{if(heard.trim())cb.onMessage({message:heard.trim(),source:'user'});heard='';};
-  const finish=()=>{if(closed)return;closed=true;stopAudio();rec.port.onmessage=null;stream.getTracks().forEach(x=>x.stop());inCtx.close();outCtx.close();try{session?.close()}catch{}cb.onDisconnect();};
+  const finish=()=>{if(closed)return;closed=true;stopAudio();try{rec&&(rec.port?rec.port.onmessage=null:rec.onaudioprocess=null);rec?.disconnect();src?.disconnect()}catch{}stream.getTracks().forEach(x=>x.stop());inCtx?.close().catch(()=>{});outCtx?.close().catch(()=>{});try{session?.close()}catch{}cb.onDisconnect();};
   async function onMsg(m){
    const sc=m.serverContent;
    if(sc){
@@ -102,8 +98,12 @@
   }
   const ai=new GoogleGenAI({apiKey:t.token,httpOptions:{apiVersion:'v1alpha'}});
   session=await ai.live.connect({model:t.model,config:{responseModalities:[Modality.AUDIO]},callbacks:{onopen:()=>{},onmessage:m=>{onMsg(m)},onerror:e=>{console.error('Pamela live:',e);cb.onError();},onclose:finish}});
-  rec.port.onmessage=e=>{level=e.data.level;if(!muted&&session&&!closed)session.sendRealtimeInput({audio:{data:b64(new Uint8Array(e.data.pcm.buffer)),mimeType:'audio/pcm;rate=16000'}});};
-  if(inCtx.state==='suspended')await inCtx.resume();if(outCtx.state==='suspended')await outCtx.resume();
+  // Mic capture, as Nightclub does it: worklet connected to the output (some phones skip unconnected nodes), with an old-style fallback.
+  const send=pcm=>{let m=0;for(let i=0;i<pcm.length;i+=16)m=Math.max(m,Math.abs(pcm[i]));level=m/32768;if(!muted&&session&&!closed)session.sendRealtimeInput({audio:{data:b64(new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength)),mimeType:'audio/pcm;rate=16000'}});};
+  inCtx=new AudioContext({sampleRate:16000});await inCtx.resume();src=inCtx.createMediaStreamSource(stream);
+  try{await inCtx.audioWorklet.addModule('/worklets/pcm-recorder.js');rec=new AudioWorkletNode(inCtx,'pcm-recorder');rec.port.onmessage=e=>send(e.data);src.connect(rec);rec.connect(inCtx.destination);}
+  catch{rec=inCtx.createScriptProcessor(2048,1,1);rec.onaudioprocess=e=>{const f=e.inputBuffer.getChannelData(0),pcm=new Int16Array(f.length);for(let i=0;i<f.length;i++){const v=Math.max(-1,Math.min(1,f[i]));pcm[i]=v<0?v*32768:v*32767;}send(pcm);};src.connect(rec);rec.connect(inCtx.destination);}
+  outCtx=new AudioContext({sampleRate:24000});await outCtx.resume();
   cb.onConnect();
   session.sendClientContent({turns:[{role:'user',parts:[{text:'(The caller just connected. Greet them.)'}]}],turnComplete:true});
   return {
