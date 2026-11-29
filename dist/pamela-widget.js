@@ -75,6 +75,4 @@
  if(tabs)tabs.onmessage=()=>convo?.endSession();
  window.addEventListener('pagehide',()=>convo?.endSession());
  // Like Brooks: the floating bar only appears once the hero's own Talk to Pamela button is off screen.
- const hero=document.querySelector('.talk-pamela');
- if(hero&&'IntersectionObserver' in window){bar.classList.add('off');new IntersectionObserver(([e])=>bar.classList.toggle('off',e.isIntersecting)).observe(hero);}
 })();
