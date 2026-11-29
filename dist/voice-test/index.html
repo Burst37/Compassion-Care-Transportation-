@@ -18,7 +18,7 @@ async function talk(agentId,name){
    onMessage:({message,source})=>{if(source==='ai')say.textContent=message;},
    onDisconnect:()=>{convo=null;st.textContent='Ended';},
    onError:e=>st.textContent='Error: '+e});
-  if(name==='Pamela')convo.setVolume({volume:0.4});
+  if(name==='Pamela')convo.setVolume({volume:0.25});
  }catch(e){st.textContent='Error: '+(e.name||e.message);}
 }
 document.getElementById('b1').onclick=()=>talk('agent_3901m8a0nma4fx9ahk0cvb4kaj8v','Pamela');

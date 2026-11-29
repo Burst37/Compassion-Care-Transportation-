@@ -61,7 +61,7 @@
     onMessage:({message,source})=>{if(source==='ai')say.textContent=message;},
     onError:()=>setStatus('Connection problem. Please call 214-566-3869.')
    });
-   convo.setVolume({volume:0.4}); // her voice renders ~8 dB hotter than a normal speaking level
+   convo.setVolume({volume:0.25}); // her voice renders ~8 dB hotter than a normal speaking level
   }catch(err){
    console.error('Pamela:',err);
    setStatus(err?.name==='NotAllowedError'?'Microphone access is needed to talk to Pamela':'Pamela isn’t available right now');
