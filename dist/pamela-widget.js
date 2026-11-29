@@ -22,12 +22,9 @@
   connecting=true;setStatus('Connecting…');tabs?.postMessage('call');
   try{
    await navigator.mediaDevices.getUserMedia({audio:true});
-   const r=await fetch('/api/voice-session/',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
-   const d=await r.json();
-   if(!r.ok)throw new Error(d.error);
    const {Conversation}=await import('https://cdn.jsdelivr.net/npm/@elevenlabs/client@0.16.0/+esm');
    convo=await Conversation.startSession({
-    ...(d.conversation_token?{conversationToken:d.conversation_token}:{signedUrl:d.signed_url}),
+    agentId:'agent_3901m8a0nma4fx9ahk0cvb4kaj8v', // public agent, allowed only from this site's address (ElevenLabs allowlist)
     clientTools:{
      prepare_ride_request:p=>window.carePamela?.prefill(p)??JSON.stringify({success:false,message:'Form unavailable; ask them to call 214-566-3869.'}),
      submit_ride_request:p=>window.carePamela?.submitRequest(p)??JSON.stringify({sent:false,message:'Form unavailable; ask them to call 214-566-3869.'})
