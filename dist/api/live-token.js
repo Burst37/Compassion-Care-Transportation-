@@ -1,6 +1,6 @@
 // Mints a single-use Gemini Live token for Pamela. The browser never sees the API key;
 // model, voice, persona and tools are locked into the token so a tampered page can't change them.
-const {conversation_config:{agent}}=require('../server/agent-config.cjs');
+const prompt=require('../server/pamela-prompt.cjs');
 
 const MODEL=process.env.GEMINI_LIVE_MODEL||'gemini-3.8-live';
 const VOICE=process.env.GEMINI_VOICE||'Sulafat';
@@ -27,7 +27,7 @@ const TOOLS=[{functionDeclarations:[
  {name:'get_dfw_sports',description:'Latest record, last result and next game for the Cowboys, Mavericks, Rangers or Stars. Never guess scores.',parameters:{type:'OBJECT',properties:{team:{type:'STRING',enum:['cowboys','mavericks','rangers','stars','all']}},required:['team']}},
  {name:'get_drive_time',description:'Estimated drive time, miles and main roads between two DFW places. An estimate without traffic, never a pickup promise.',parameters:{type:'OBJECT',properties:{from:{type:'STRING'},to:{type:'STRING'}},required:['from','to']}}
 ]}];
-const systemInstruction=`${agent.prompt.prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride.`;
+const systemInstruction=`${prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride.`;
 
 const buckets=new Map();
 function limited(ip){const now=Date.now(),b=(buckets.get(ip)||[]).filter(t=>now-t<3600e3);b.push(now);buckets.set(ip,b);return b.length>30;}

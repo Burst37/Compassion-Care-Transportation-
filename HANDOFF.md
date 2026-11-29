@@ -1,3 +1,7 @@
+> **Voice, current setup (Nov 29 2026):** Pamela runs on Gemini 3.8 Live, not ElevenLabs.
+> `dist/api/live-token.js` mints a single-use token (needs `GEMINI_API_KEY` in Vercel); `dist/pamela-widget.js` runs the call
+> and its tools; `dist/server/pamela-prompt.cjs` holds her instructions. The ElevenLabs notes below are history.
+
 # HANDOFF — Compassion Care Transport (for Claude Code)
 
 Owner works from a phone, wants things DONE, not explained. Terse, execution-first. Do not make them do manual steps if a tool can do it. Never ask them to paste secrets in chat.

@@ -1,3 +1,7 @@
+> **Voice, current setup (Nov 29 2026):** Pamela runs on Gemini 3.8 Live, not ElevenLabs.
+> `dist/api/live-token.js` mints a single-use token (needs `GEMINI_API_KEY` in Vercel); `dist/pamela-widget.js` runs the call
+> and its tools; `dist/server/pamela-prompt.cjs` holds her instructions. The ElevenLabs notes below are history.
+
 # Compassion Care Transport
 
 Deploy dist/ as the Vercel project root. The current website design, service films, logo and selected typography are preserved.
