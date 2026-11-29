@@ -198,3 +198,6 @@ html .button:hover,html .menu-toggle:hover,html .service-index a:hover,html .ser
 html .service-index a[aria-current="location"] span{color:#fff;border-color:rgba(255,255,255,.35);background:transparent}
 html .pam{background:linear-gradient(145deg,rgba(13,43,69,.55),rgba(8,28,53,.35))}
 html .pam.live button{background:linear-gradient(145deg,rgba(220,60,50,.6),rgba(179,38,30,.35));border-color:rgba(255,170,160,.7)}
+html .pam-panel{background:linear-gradient(145deg,rgba(13,43,69,.72),rgba(8,28,53,.55));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(201,247,239,.45);box-shadow:inset 0 2px 2px rgba(255,255,255,.2),7px 9px 19px rgba(2,14,34,.45),-3px -3px 10px rgba(144,220,211,.12)}
+html .pam-panel button{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(201,247,239,.45);border-radius:999px;color:#eef9f7;box-shadow:inset 0 2px 2px rgba(255,255,255,.32),inset 0 -3px 6px rgba(2,14,34,.3),4px 5px 12px rgba(2,14,34,.4)}
+html .pam-panel button[type=submit]{background:linear-gradient(145deg,rgba(154,237,221,.5),rgba(112,207,201,.22));border-color:rgba(171,229,225,.75);color:#fff}

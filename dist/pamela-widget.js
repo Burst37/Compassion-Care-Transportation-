@@ -10,11 +10,28 @@
  .pam button{flex:none;min-height:44px;padding:0 var(--space-md);border:0;border-radius:var(--radius-pill);background:var(--color-accent);color:var(--color-accent-ink);font:inherit;cursor:pointer}
  .pam.off:not(.live){opacity:0;transform:translateY(16px);pointer-events:none}
  .pam{transition:opacity .2s,transform .2s}
- .pam.live button{background:#b3261e;color:#fff}`;
+ .pam.live button{background:#b3261e;color:#fff}
+ .pam-panel{position:fixed;right:16px;bottom:88px;z-index:61;display:flex;flex-direction:column;gap:var(--space-xs);width:min(420px,calc(100vw - 32px));max-height:min(60vh,460px);padding:var(--space-sm);border-radius:24px;color:#eef9f7;font:500 15px/1.4 var(--font-body)}
+ .pam-panel[hidden]{display:none}
+ .pam-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+ .pam-log p{margin:0;padding:8px 12px;border-radius:16px;max-width:88%;background:rgba(255,255,255,.1)}
+ .pam-log p.me{align-self:flex-end;background:rgba(154,237,221,.25)}
+ .pam-row{display:flex;gap:var(--space-xs);align-items:center}
+ .pam-row input{flex:1;min-width:0;min-height:44px;padding:0 var(--space-sm);border:1px solid rgba(201,247,239,.45);border-radius:999px;background:rgba(255,255,255,.08);color:inherit;font:inherit}
+ .pam-row input::placeholder{color:rgba(238,249,247,.6)}
+ .pam-panel button{flex:none;min-height:44px;min-width:44px;padding:0 var(--space-sm);cursor:pointer;font:inherit}
+ .pam-mic[aria-pressed="true"]{opacity:.6}
+ .pam-hint{margin:0;font-size:13px;color:rgba(238,249,247,.75)}`;
  document.head.append(css);
  const bar=document.createElement('div');bar.className='pam';bar.setAttribute('role','region');bar.setAttribute('aria-label','Talk to Pamela');
  bar.innerHTML='<img src="/assets/pamela-avatar.webp" alt=""><span class="pam-text"><span class="pam-status">Pamela, ride assistant</span><span class="pam-say" aria-live="polite">Ask about a ride</span></span><button type="button">Talk to Pamela</button>';
  document.body.append(bar);
+ // Call panel: opens with the call so the visitor can keep talking, mute the mic, or type instead.
+ const panel=document.createElement('div');panel.className='pam-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Conversation with Pamela');
+ panel.innerHTML='<div class="pam-log" aria-live="polite"></div><p class="pam-hint">Talk any time, or type below.</p><form class="pam-row"><button type="button" class="pam-mic" aria-pressed="false" aria-label="Mute microphone">🎤</button><input maxlength="1200" placeholder="Type a message…" aria-label="Type a message to Pamela" autocomplete="off"><button type="submit">Send</button></form>';
+ document.body.append(panel);
+ const log=panel.querySelector('.pam-log'),hint=panel.querySelector('.pam-hint'),form=panel.querySelector('form'),field=form.querySelector('input'),mic=panel.querySelector('.pam-mic');
+ const addLine=(t,me)=>{const p=document.createElement('p');if(me)p.className='me';p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;};
  const status=bar.querySelector('.pam-status'),say=bar.querySelector('.pam-say'),btn=bar.querySelector('button');
  const setStatus=t=>{status.textContent=t;};
  // Ride form helpers (moved from the old player so it no longer loads on the page).
@@ -55,10 +72,10 @@
      prepare_ride_request:p=>prefill(p),
      submit_ride_request:p=>submitRequest(p)
     },
-    onConnect:()=>{setStatus('Listening');bar.classList.add('live');btn.textContent='End';},
-    onDisconnect:()=>{convo=null;resume();bar.classList.remove('live');setStatus('Conversation ended');btn.textContent='Talk to Pamela';},
+    onConnect:()=>{setStatus('Listening');bar.classList.add('live');btn.textContent='End';log.textContent='';panel.hidden=false;watchMic();},
+    onDisconnect:()=>{convo=null;resume();bar.classList.remove('live');setStatus('Conversation ended');btn.textContent='Talk to Pamela';panel.hidden=true;clearInterval(micTimer);mic.setAttribute('aria-pressed','false');},
     onModeChange:({mode})=>setStatus(mode==='speaking'?'Pamela is speaking':'Listening'),
-    onMessage:({message,source})=>{if(source==='ai')say.textContent=message;},
+    onMessage:({message,source})=>{if(source==='ai')say.textContent=message;addLine(message,source!=='ai');},
     onError:()=>setStatus('Connection problem. Please call 214-566-3869.')
    });
    convo.setVolume({volume:0.25}); // her voice renders ~8 dB hotter than a normal speaking level
@@ -69,10 +86,16 @@
   }finally{connecting=false;if(!convo)resume();}
  }
  btn.addEventListener('click',start);
+ // Typed messages go to the same call; she answers out loud and in the panel.
+ form.addEventListener('submit',e=>{e.preventDefault();const t=field.value.trim();if(!t||!convo)return;addLine(t,true);convo.sendUserMessage(t);field.value='';});
+ field.addEventListener('input',()=>convo?.sendUserActivity());
+ mic.addEventListener('click',()=>{if(!convo)return;const off=mic.getAttribute('aria-pressed')!=='true';convo.setMicMuted(off);mic.setAttribute('aria-pressed',String(off));mic.setAttribute('aria-label',off?'Unmute microphone':'Mute microphone');hint.textContent=off?'Mic off. Type below.':'Talk any time, or type below.';});
+ // If no sound reaches her from the mic, say so instead of leaving the caller talking to nobody.
+ let micTimer=0;
+ function watchMic(){let heard=false,ticks=0;clearInterval(micTimer);micTimer=setInterval(()=>{if(!convo){clearInterval(micTimer);return;}if(convo.getInputVolume()>0.01)heard=true;if(++ticks===16){clearInterval(micTimer);if(!heard&&mic.getAttribute('aria-pressed')!=='true')hint.textContent='Your microphone isn’t coming through. Type below instead.';}},500);}
  document.addEventListener('click',e=>{if(e.target.closest('.talk-pamela,.reception-launcher')){e.preventDefault();e.stopImmediatePropagation();start();}},true);
  // One live call per browser: a call starting in another tab ends this one.
  const tabs='BroadcastChannel' in window?new BroadcastChannel('pamela-call'):null;
  if(tabs)tabs.onmessage=()=>convo?.endSession();
  window.addEventListener('pagehide',()=>convo?.endSession());
- // Like Brooks: the floating bar only appears once the hero's own Talk to Pamela button is off screen.
 })();
