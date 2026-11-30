@@ -3,6 +3,28 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "compassion-care-transport.vercel.app"
+        }
+      ],
+      "destination": "https://www.compassioncaretransport.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "comfortcare-transport.vercel.app"
+        }
+      ],
+      "destination": "https://www.compassioncaretransport.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

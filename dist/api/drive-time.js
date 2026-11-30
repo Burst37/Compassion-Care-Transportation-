@@ -1,5 +1,5 @@
 // Approximate drive time and main roads between two DFW places (OpenStreetMap Nominatim + OSRM, no key).
-const UA='CompassionCareTransport/1.0 (+https://compassion-care-transport.vercel.app)';
+const UA='CompassionCareTransport/1.0 (+https://www.compassioncaretransport.com)';
 async function place(q){
  // Bias to the DFW metro box; fall back to Texas.
  const u='https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=us&viewbox=-97.95,33.45,-96.0,32.2&q='+encodeURIComponent(/\b(tx|texas)\b/i.test(q)?q:q+', Texas');

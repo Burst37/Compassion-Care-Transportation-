@@ -1,6 +1,6 @@
 // Branded patient emails: "request received" and "ride confirmed" receipt.
 // Email-safe HTML: 600px tables, inline styles, JPG/PNG images hosted on the site.
-const SITE='https://compassion-care-transport.vercel.app';
+const SITE='https://www.compassioncaretransport.com';
 const IMG=SITE+'/assets/email/';
 const PHONE='214-566-3869',TEL='tel:+12145663869',EMAIL='Compassioncaretransport@yahoo.com';
 const C={ink:'#071b35',teal:'#087e81',mint:'#65d9cb',paper:'#f5fafb',line:'#dbe7ea',muted:'#5b6b7d'};

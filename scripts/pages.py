@@ -4,7 +4,7 @@ import html, json, re
 from pathlib import Path
 
 D = Path(__file__).resolve().parent.parent / 'dist'
-ORIGIN = 'https://compassion-care-transport.vercel.app'
+ORIGIN = 'https://www.compassioncaretransport.com'
 tpl = (D / 'services/wheelchair-transportation/index.html').read_text()
 HEAD, TAIL = tpl[:tpl.index('<main')], tpl[tpl.index('</main>') + 7:]
 home = (D / 'index.html').read_text()
