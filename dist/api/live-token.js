@@ -29,6 +29,8 @@ const TOOLS=[{functionDeclarations:[
 ]}];
 const systemInstruction=`${prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride.`;
 
+// Only the fixed value 'es' is honored, so the page can't inject instructions.
+const SPANISH='\n\nThis caller is on the Spanish page. Greet them and speak in natural, warm Texas Spanish unless they speak English, then follow their lead. Same facts and rules apply.';
 const buckets=new Map();
 function limited(ip){const now=Date.now(),b=(buckets.get(ip)||[]).filter(t=>now-t<3600e3);b.push(now);buckets.set(ip,b);return b.length>30;}
 
@@ -44,7 +46,7 @@ module.exports=async(req,res)=>{
   // REST form of ai.authTokens.create (v1alpha) so the function needs no npm install.
   const r=await fetch('https://generativelanguage.googleapis.com/v1alpha/auth_tokens',{method:'POST',headers:{'x-goog-api-key':apiKey,'Content-Type':'application/json'},signal:AbortSignal.timeout(10000),body:JSON.stringify({
    uses:1,expireTime:new Date(now+30*60e3).toISOString(),newSessionExpireTime:new Date(now+60e3).toISOString(),
-   bidiGenerateContentSetup:{model:'models/'+MODEL,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}},systemInstruction:{parts:[{text:systemInstruction}],role:'user'},tools:TOOLS,inputAudioTranscription:{},outputAudioTranscription:{}}})});
+   bidiGenerateContentSetup:{model:'models/'+MODEL,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:VOICE}}}},systemInstruction:{parts:[{text:req.body?.lang==='es'?systemInstruction+SPANISH:systemInstruction}],role:'user'},tools:TOOLS,inputAudioTranscription:{},outputAudioTranscription:{}}})});
   const d=await r.json();
   if(!r.ok||!d.name){console.error('live-token failed',r.status,d.error?.status,String(d.error?.message||'').slice(0,160));return res.status(502).json({error:'Voice is unavailable right now.'});}
   res.setHeader('Cache-Control','no-store');

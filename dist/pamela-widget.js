@@ -1,5 +1,7 @@
 // Pamela's live voice on Gemini Live. Ride form tools run here in the page.
 (function(){
+ // Spanish page gets Spanish labels; Pamela is told to answer in Spanish too.
+ const ES=document.documentElement.lang==='es',L=(en,es)=>ES?es:en;
  const css=document.createElement('style');css.textContent=`
  .pam{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:var(--space-sm);max-width:min(420px,calc(100vw - 32px));padding:var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);border-radius:var(--radius-pill);background:var(--color-paper);color:var(--color-ink);box-shadow:0 8px 32px #01285740;font:500 15px/1.35 var(--font-body)}
  .pam img{width:44px;height:44px;border-radius:50%;flex:none}
@@ -22,12 +24,12 @@
  .pam-mic[aria-pressed="true"]{opacity:.6}
  .pam-hint{margin:0;font-size:13px;color:rgba(238,249,247,.75)}`;
  document.head.append(css);
- const bar=document.createElement('div');bar.className='pam';bar.setAttribute('role','region');bar.setAttribute('aria-label','Talk to Pamela');
- bar.innerHTML='<img src="/assets/pamela-avatar.webp" alt=""><span class="pam-text"><span class="pam-status">Pamela, ride assistant</span><span class="pam-say" aria-live="polite">Ask about a ride</span></span><button type="button">Talk to Pamela</button>';
+ const bar=document.createElement('div');bar.className='pam';bar.setAttribute('role','region');bar.setAttribute('aria-label',L('Talk to Pamela','Hablar con Pamela'));
+ bar.innerHTML=ES?'<img src="/assets/pamela-avatar.webp" alt=""><span class="pam-text"><span class="pam-status">Pamela, asistente de viajes</span><span class="pam-say" aria-live="polite">Pregunte por un viaje</span></span><button type="button">Hablar con Pamela</button>':'<img src="/assets/pamela-avatar.webp" alt=""><span class="pam-text"><span class="pam-status">Pamela, ride assistant</span><span class="pam-say" aria-live="polite">Ask about a ride</span></span><button type="button">Talk to Pamela</button>';
  document.body.append(bar);
  // Call panel: opens with the call so the visitor can keep talking, mute the mic, or type instead.
- const panel=document.createElement('div');panel.className='pam-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Conversation with Pamela');
- panel.innerHTML='<div class="pam-log" aria-live="polite"></div><p class="pam-hint">Talk any time, or type below.</p><form class="pam-row"><button type="button" class="pam-mic" aria-pressed="false" aria-label="Mute microphone">🎤</button><input maxlength="1200" placeholder="Type a message…" aria-label="Type a message to Pamela" autocomplete="off"><button type="submit">Send</button></form>';
+ const panel=document.createElement('div');panel.className='pam-panel';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label',L('Conversation with Pamela','Conversación con Pamela'));
+ panel.innerHTML=ES?'<div class="pam-log" aria-live="polite"></div><p class="pam-hint">Hable cuando quiera o escriba abajo.</p><form class="pam-row"><button type="button" class="pam-mic" aria-pressed="false" aria-label="Silenciar micrófono">🎤</button><input maxlength="1200" placeholder="Escriba un mensaje…" aria-label="Escriba un mensaje a Pamela" autocomplete="off"><button type="submit">Enviar</button></form>':'<div class="pam-log" aria-live="polite"></div><p class="pam-hint">Talk any time, or type below.</p><form class="pam-row"><button type="button" class="pam-mic" aria-pressed="false" aria-label="Mute microphone">🎤</button><input maxlength="1200" placeholder="Type a message…" aria-label="Type a message to Pamela" autocomplete="off"><button type="submit">Send</button></form>';
  document.body.append(panel);
  const log=panel.querySelector('.pam-log'),hint=panel.querySelector('.pam-hint'),form=panel.querySelector('form'),field=form.querySelector('input'),mic=panel.querySelector('.pam-mic');
  const addLine=(t,me)=>{const p=document.createElement('p');if(me)p.className='me';p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight;};
@@ -70,7 +72,7 @@
   get_drive_time:a=>fetch('/api/drive-time/?from='+encodeURIComponent(a.from||'')+'&to='+encodeURIComponent(a.to||'')).then(r=>r.json())
  };
  async function liveCall(cb){
-  const t=await fetch('/api/live-token/',{method:'POST'}).then(r=>r.ok?r.json():Promise.reject(new Error('token '+r.status)));
+  const t=await fetch('/api/live-token/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:ES?'es':'en'})}).then(r=>r.ok?r.json():Promise.reject(new Error('token '+r.status)));
   const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
   const {GoogleGenAI,Modality}=await import('https://cdn.jsdelivr.net/npm/@google/genai@3.6.1/+esm');
   let inCtx=null,outCtx=null,src=null,rec=null;
@@ -118,30 +120,30 @@
  async function start(){
   if(convo){await convo.endSession();return;}
   if(connecting)return;
-  connecting=true;setStatus('Connecting…');tabs?.postMessage('call');
+  connecting=true;setStatus(L('Connecting…','Conectando…'));tabs?.postMessage('call');
   try{
    quiet();
    convo=await liveCall({
-    onConnect:()=>{setStatus('Listening');bar.classList.add('live');btn.textContent='End';log.textContent='';panel.hidden=false;watchMic();},
-    onDisconnect:()=>{convo=null;resume();bar.classList.remove('live');setStatus('Conversation ended');btn.textContent='Talk to Pamela';panel.hidden=true;clearInterval(micTimer);mic.setAttribute('aria-pressed','false');},
-    onModeChange:({mode})=>setStatus(mode==='speaking'?'Pamela is speaking':'Listening'),
+    onConnect:()=>{setStatus(L('Listening','Escuchando'));bar.classList.add('live');btn.textContent=L('End','Terminar');log.textContent='';panel.hidden=false;watchMic();},
+    onDisconnect:()=>{convo=null;resume();bar.classList.remove('live');setStatus(L('Conversation ended','Conversación terminada'));btn.textContent=L('Talk to Pamela','Hablar con Pamela');panel.hidden=true;clearInterval(micTimer);mic.setAttribute('aria-pressed','false');},
+    onModeChange:({mode})=>setStatus(mode==='speaking'?L('Pamela is speaking','Pamela está hablando'):L('Listening','Escuchando')),
     onMessage:({message,source})=>{if(source==='ai')say.textContent=message;addLine(message,source!=='ai');},
-    onError:()=>setStatus('Connection problem. Please call 214-566-3869.')
+    onError:()=>setStatus(L('Connection problem. Please call 214-566-3869.','Problema de conexión. Llame al 214-566-3869.'))
    });
   }catch(err){
    console.error('Pamela:',err);
-   setStatus(err?.name==='NotAllowedError'?'Microphone access is needed to talk to Pamela':'Pamela isn’t available right now');
-   say.textContent='You can call us at 214-566-3869.';
+   setStatus(err?.name==='NotAllowedError'?L('Microphone access is needed to talk to Pamela','Se necesita acceso al micrófono para hablar con Pamela'):L('Pamela isn’t available right now','Pamela no está disponible en este momento'));
+   say.textContent=L('You can call us at 214-566-3869.','Puede llamarnos al 214-566-3869.');
   }finally{connecting=false;if(!convo)resume();}
  }
  btn.addEventListener('click',start);
  // Typed messages go to the same call; she answers out loud and in the panel.
  form.addEventListener('submit',e=>{e.preventDefault();const t=field.value.trim();if(!t||!convo)return;addLine(t,true);convo.sendUserMessage(t);field.value='';});
  field.addEventListener('input',()=>convo?.sendUserActivity());
- mic.addEventListener('click',()=>{if(!convo)return;const off=mic.getAttribute('aria-pressed')!=='true';convo.setMicMuted(off);mic.setAttribute('aria-pressed',String(off));mic.setAttribute('aria-label',off?'Unmute microphone':'Mute microphone');hint.textContent=off?'Mic off. Type below.':'Talk any time, or type below.';});
+ mic.addEventListener('click',()=>{if(!convo)return;const off=mic.getAttribute('aria-pressed')!=='true';convo.setMicMuted(off);mic.setAttribute('aria-pressed',String(off));mic.setAttribute('aria-label',off?L('Unmute microphone','Activar micrófono'):L('Mute microphone','Silenciar micrófono'));hint.textContent=off?L('Mic off. Type below.','Micrófono apagado. Escriba abajo.'):L('Talk any time, or type below.','Hable cuando quiera o escriba abajo.');});
  // If no sound reaches her from the mic, say so instead of leaving the caller talking to nobody.
  let micTimer=0;
- function watchMic(){let heard=false,ticks=0;clearInterval(micTimer);micTimer=setInterval(()=>{if(!convo){clearInterval(micTimer);return;}if(convo.getInputVolume()>0.01)heard=true;if(++ticks===16){clearInterval(micTimer);if(!heard&&mic.getAttribute('aria-pressed')!=='true')hint.textContent='Your microphone isn’t coming through. Type below instead.';}},500);}
+ function watchMic(){let heard=false,ticks=0;clearInterval(micTimer);micTimer=setInterval(()=>{if(!convo){clearInterval(micTimer);return;}if(convo.getInputVolume()>0.01)heard=true;if(++ticks===16){clearInterval(micTimer);if(!heard&&mic.getAttribute('aria-pressed')!=='true')hint.textContent=L('Your microphone isn’t coming through. Type below instead.','No recibimos audio de su micrófono. Escriba abajo.');}},500);}
  document.addEventListener('click',e=>{if(e.target.closest('.talk-pamela,.reception-launcher')){e.preventDefault();e.stopImmediatePropagation();start();}},true);
  // One live call per browser: a call starting in another tab ends this one.
  const tabs='BroadcastChannel' in window?new BroadcastChannel('pamela-call'):null;
