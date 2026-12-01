@@ -1,9 +1,6 @@
 /* Source-backed transportation education. Company policies require confirmation. */
 (function(root){
  const sources={
-  mts:{title:'Mobility Transportation Services: patient FAQs',url:'https://mobilitydispatch.com/faqs.php'},
-  dream:{title:'Dream Care Rides: transportation guide',url:'https://dreamcarerides.com/guides/non-emergency-medical-transportation'},
-  local:{title:'Call The Care: Fort Worth transportation',url:'https://www.callthecare.com/fort-worth'},
   texas:{title:'Texas HHSC: Medical Transportation Program',url:'https://www.hhs.texas.gov/services/health/medicaid-chip/medicaid-chip-members/nonemergency-medical-transportation-program'},
   medicare:{title:'Medicare.gov: ambulance coverage',url:'https://www.medicare.gov/coverage/ambulance-services'}
  };

@@ -64,7 +64,7 @@ def education(service):
     for title,key in [('What we plan with you','includes'),('Have these details ready','prepare')]:
         block+='<div class="education-card"><h3>'+title+'</h3><ul>'+''.join('<li>'+esc(v)+'</li>' for v in service[key])+'</ul></div>'
     block+='<div class="education-faq"><h3>Questions about this service</h3>'+''.join('<details><summary>'+esc(f['q'])+'</summary><p>'+esc(f['a'])+'</p></details>' for f in service['faqs'])+'</div>'
-    block+='<p class="education-confirm">Our team confirms pickup timing, vehicle suitability, assistance and return arrangements before accepting a ride.</p><details class="education-sources"><summary>Sources for general planning guidance</summary><ul>'+''.join('<li><a href="'+esc(v['url'])+'" target="_blank" rel="noopener noreferrer">'+esc(v['title'])+'</a></li>' for v in service['sources'])+'</ul></details></div>'
+    block+='<p class="education-confirm">Our team confirms pickup timing, vehicle suitability, assistance and return arrangements before accepting a ride.</p>'+('<details class="education-sources"><summary>Sources for general planning guidance</summary><ul>'+''.join('<li><a href="'+esc(v['url'])+'" target="_blank" rel="noopener noreferrer">'+esc(v['title'])+'</a></li>' for v in service['sources'])+'</ul></details>' if service['sources'] else '')+'</div>'
     return block
 
 def finish_page():

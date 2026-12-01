@@ -35,16 +35,7 @@
       "dream",
       "local"
     ],
-    "sources": [
-      {
-        "title": "Dream Care Rides: NEMT guide",
-        "url": "https://dreamcarerides.com/guides/non-emergency-medical-transportation"
-      },
-      {
-        "title": "Call The Care: Fort Worth transportation",
-        "url": "https://www.callthecare.com/fort-worth"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "wheelchair-transportation",
@@ -82,16 +73,7 @@
       "dream",
       "local"
     ],
-    "sources": [
-      {
-        "title": "Dream Care Rides: NEMT guide",
-        "url": "https://dreamcarerides.com/guides/non-emergency-medical-transportation"
-      },
-      {
-        "title": "Call The Care: Fort Worth transportation",
-        "url": "https://www.callthecare.com/fort-worth"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "hospital-discharges",
@@ -129,16 +111,7 @@
       "mts",
       "local"
     ],
-    "sources": [
-      {
-        "title": "Mobility Transportation Services: patient FAQs",
-        "url": "https://mobilitydispatch.com/faqs.php"
-      },
-      {
-        "title": "Call The Care: Fort Worth transportation",
-        "url": "https://www.callthecare.com/fort-worth"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "doctor-appointments",
@@ -176,16 +149,7 @@
       "dream",
       "mts"
     ],
-    "sources": [
-      {
-        "title": "Dream Care Rides: NEMT guide",
-        "url": "https://dreamcarerides.com/guides/non-emergency-medical-transportation"
-      },
-      {
-        "title": "Mobility Transportation Services: patient FAQs",
-        "url": "https://mobilitydispatch.com/faqs.php"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "dialysis-transportation",
@@ -223,16 +187,7 @@
       "mts",
       "dream"
     ],
-    "sources": [
-      {
-        "title": "Mobility Transportation Services: patient FAQs",
-        "url": "https://mobilitydispatch.com/faqs.php"
-      },
-      {
-        "title": "Dream Care Rides: NEMT guide",
-        "url": "https://dreamcarerides.com/guides/non-emergency-medical-transportation"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "rehabilitation-appointments",
@@ -270,16 +225,7 @@
       "mts",
       "local"
     ],
-    "sources": [
-      {
-        "title": "Mobility Transportation Services: patient FAQs",
-        "url": "https://mobilitydispatch.com/faqs.php"
-      },
-      {
-        "title": "Call The Care: Fort Worth transportation",
-        "url": "https://www.callthecare.com/fort-worth"
-      }
-    ]
+    "sources": []
   },
   {
     "slug": "facility-transportation",
@@ -317,15 +263,6 @@
       "mts",
       "local"
     ],
-    "sources": [
-      {
-        "title": "Mobility Transportation Services: patient FAQs",
-        "url": "https://mobilitydispatch.com/faqs.php"
-      },
-      {
-        "title": "Call The Care: Fort Worth transportation",
-        "url": "https://www.callthecare.com/fort-worth"
-      }
-    ]
+    "sources": []
   }
 ]
