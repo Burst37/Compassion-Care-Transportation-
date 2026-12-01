@@ -115,9 +115,9 @@ if(window.gsap&&window.ScrollTrigger){
 '#voice-toggle[aria-pressed="true"]::before{content:"⏹"}'+
 '#voice-status{text-align:center}';
 document.head.appendChild(s);
-const t=document.getElementById('voice-toggle');if(t){t.setAttribute('aria-label','Talk with Pamela. Tap to start or stop.');}
-const q=document.getElementById('service-question');if(q)q.placeholder='Or type here…';
-const b=document.querySelector('#service-help button[type=submit]');if(b)b.textContent='Send';}catch(e){}})();
+const t=document.getElementById('voice-toggle');if(t){t.setAttribute('aria-label',document.documentElement.lang==='es'?'Hable con Pamela. Toque para iniciar o detener.':'Talk with Pamela. Tap to start or stop.');}
+const q=document.getElementById('service-question');if(q)q.placeholder=document.documentElement.lang==='es'?'O escriba aquí…':'Or type here…';
+const b=document.querySelector('#service-help button[type=submit]');if(b)b.textContent=document.documentElement.lang==='es'?'Enviar':'Send';}catch(e){}})();
 
 // Chapter transitions: each film opens from a framed window as it scrolls in and recedes as the next arrives.
 // clip-path + transform/opacity only; reduced-motion users get the static page.
