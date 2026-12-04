@@ -211,3 +211,6 @@ html body .site-header.menu-open #main-navigation{background-color:rgba(7,27,53,
 @media(min-width:701px){.hero-bottom{padding-right:calc(min(420px,100vw - 32px) + 56px)}}
 /* Dark tint under the glass hero button so it stays readable over bright video frames */
 html body .cinema-hero .button{background-color:rgba(7,27,53,.62);text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* Language switch beside the request button: plain text link so it never competes with the main action */
+.site-header .lang-switch{margin-left:auto;margin-right:14px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.site-header .lang-switch:focus-visible{outline:2px solid #fff;outline-offset:2px}

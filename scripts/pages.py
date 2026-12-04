@@ -153,7 +153,12 @@ urls.append(page('/es/', 'Transporte Médico No Urgente en Dallas–Fort Worth |
                  'Transporte médico no urgente en Dallas–Fort Worth: silla de ruedas, citas médicas, diálisis y altas hospitalarias. Llame al 214-566-3869.',
                  '<main id="main" class="container service-page"><nav aria-label="Breadcrumb"><a href="/">English</a> / Español</nav>'
                  '<h1>Transporte médico no urgente</h1><p class="lead">Viajes en silla de ruedas y ambulatorios a hospitales, clínicas, diálisis y centros de cuidado. Llame al <a href="tel:+12145663869">214-566-3869</a>.</p>'
-                 '<section class="trip-checklist"><h2>Nuestros servicios</h2><ul><li>Transporte en silla de ruedas</li><li>Transporte ambulatorio (con bastón o andadera)</li><li>Altas hospitalarias</li><li>Citas médicas y de especialistas</li><li>Diálisis y viajes recurrentes</li><li>Rehabilitación y terapia</li><li>Residencias y asilos</li></ul></section>'
+                 '<section class="trip-checklist" id="servicios"><h2>Nuestros servicios</h2><ul>'
+                 '<li><a href="/es/services/wheelchair-transportation/">Transporte en silla de ruedas</a></li><li><a href="/es/services/ambulatory-transportation/">Transporte ambulatorio (con bastón o andadera)</a></li>'
+                 '<li><a href="/es/services/hospital-discharges/">Altas hospitalarias</a></li><li><a href="/es/services/doctor-appointments/">Citas médicas y de especialistas</a></li>'
+                 '<li><a href="/es/services/dialysis-transportation/">Diálisis y viajes recurrentes</a></li><li><a href="/es/services/rehabilitation-appointments/">Rehabilitación y terapia</a></li>'
+                 '<li><a href="/es/services/facility-transportation/">Residencias y asilos</a></li></ul></section>'
+                 '<section><h2>Dónde trabajamos</h2><p>Atendemos todo Dallas–Fort Worth. Vea las <a href="/es/dallas-fort-worth/">ciudades que atendemos</a>. ¿Trabaja en un hospital o centro de cuidado? Vea la <a href="/es/for-facilities/">página para hospitales y centros</a>.</p></section>'
                  '<section><h2>Cómo pedir un viaje</h2><p>Envíe los detalles abajo o llame. El equipo revisa la movilidad, el vehículo y la disponibilidad, y le confirma directamente. Una solicitud no confirma el viaje hasta que el equipo responda.</p></section>'
                  '<section><h2>No es un servicio de emergencia</h2><p>Para dolor de pecho, dificultad para respirar o cualquier emergencia, llame al 911.</p></section>' + es_form,
                  {'@context': 'https://schema.org', '@graph': [{**ORG, 'areaServed': {'@type': 'Place', 'name': 'Dallas–Fort Worth, Texas'}, 'knowsLanguage': ['en', 'es']}]}, lang='es'))
@@ -168,7 +173,7 @@ sm.write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.s
 LINKS = '<a href="/dallas-fort-worth/">Cities we serve</a><a href="/for-facilities/">For hospitals &amp; facilities</a><a href="/es/" hreflang="es">Español</a>'
 for f in D.rglob('index.html'):
     t = f.read_text()
-    if LINKS not in t:
+    if 'Cities we serve</a>' not in t and 'Ciudades que atendemos</a>' not in t:
         t = t.replace('<a href="/#request">Plan a ride request</a></div>', '<a href="/#request">Plan a ride request</a>' + LINKS + '</div>', 1)
         f.write_text(t)
 print(len(urls), 'pages;', len(locs), 'sitemap urls')

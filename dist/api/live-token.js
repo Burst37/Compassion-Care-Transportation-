@@ -27,7 +27,7 @@ const TOOLS=[{functionDeclarations:[
  {name:'get_dfw_sports',description:'Latest record, last result and next game for the Cowboys, Mavericks, Rangers or Stars. Never guess scores.',parameters:{type:'OBJECT',properties:{team:{type:'STRING',enum:['cowboys','mavericks','rangers','stars','all']}},required:['team']}},
  {name:'get_drive_time',description:'Estimated drive time, miles and main roads between two DFW places. An estimate without traffic, never a pickup promise.',parameters:{type:'OBJECT',properties:{from:{type:'STRING'},to:{type:'STRING'}},required:['from','to']}}
 ]}];
-const systemInstruction=`${prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride.`;
+const systemInstruction=`${prompt}\n\n${VOICE_STYLE}\n\nWhen the call connects, greet the caller first in your own words: say you're Pamela, Compassion Care Transport's AI assistant, and ask how you can help with their ride. If the caller speaks or types in Spanish, switch to natural, warm Texas Spanish and stay in Spanish until they switch back.`;
 
 // Only the fixed value 'es' is honored, so the page can't inject instructions.
 const SPANISH='\n\nThis caller is on the Spanish page. Greet them and speak in natural, warm Texas Spanish unless they speak English, then follow their lead. Same facts and rules apply.';
