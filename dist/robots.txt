@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.compassioncaretransport.com/sitemap.xml
+Sitemap: https://www.compassioncaretransport.com/video-sitemap.xml
