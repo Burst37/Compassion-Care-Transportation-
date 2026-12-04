@@ -201,3 +201,13 @@ html .pam.live button{background:linear-gradient(145deg,rgba(220,60,50,.6),rgba(
 html .pam-panel{background:linear-gradient(145deg,rgba(13,43,69,.72),rgba(8,28,53,.55));-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgba(201,247,239,.45);box-shadow:inset 0 2px 2px rgba(255,255,255,.2),7px 9px 19px rgba(2,14,34,.45),-3px -3px 10px rgba(144,220,211,.12)}
 html .pam-panel button{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(201,247,239,.45);border-radius:999px;color:#eef9f7;box-shadow:inset 0 2px 2px rgba(255,255,255,.32),inset 0 -3px 6px rgba(2,14,34,.3),4px 5px 12px rgba(2,14,34,.4)}
 html .pam-panel button[type=submit]{background:linear-gradient(145deg,rgba(154,237,221,.5),rgba(112,207,201,.22));border-color:rgba(171,229,225,.75);color:#fff}
+/* Audit fixes 2026-12-04 */
+/* Keep Explore and its menu reachable after scrolling; the header holds only the menu and ignores clicks elsewhere */
+/* Home has its own sticky service bar, so only pin the menu on other pages */
+body:not(:has(.service-index)) .site-header{position:fixed;z-index:50}
+/* Solid enough that content behind the open menu doesn't show through */
+html body .site-header.menu-open #main-navigation{background-color:rgba(7,27,53,.94)}
+/* Leave room for the Pamela bar (max 420px wide, 16px from the edge) so it never covers "Pause films" */
+@media(min-width:701px){.hero-bottom{padding-right:calc(min(420px,100vw - 32px) + 56px)}}
+/* Dark tint under the glass hero button so it stays readable over bright video frames */
+html body .cinema-hero .button{background-color:rgba(7,27,53,.62);text-shadow:0 1px 2px rgba(0,0,0,.45)}

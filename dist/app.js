@@ -52,12 +52,14 @@ document.querySelector('#ride-form')?.addEventListener('submit',async e=>{
  status.textContent=es?'Revise sus datos y toque Enviar por correo, o llame al 214-566-3869.':'Review your details below, then tap Email this request to send from your email app. Your ride is confirmed only after our team responds. You can also call 214-566-3869.';
 });
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(a)window.va?.('event',{name:'call_click'});});
+const onScreen=el=>{const e=typeof el==='string'?document.querySelector(el):el;return !!e&&e.getBoundingClientRect().top<innerHeight*.9;};
+const revealOn=(el,start)=>onScreen(el)?{delay:.1}:{scrollTrigger:{trigger:el,start,once:true}};
 if(window.gsap&&window.ScrollTrigger){
   gsap.registerPlugin(ScrollTrigger);
   const media=gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)',()=>{
-    document.querySelectorAll('.mission h2,.section-intro h2,.planning h2,.questions h2,.request h2').forEach(el=>gsap.from(el,{y:52,opacity:0,duration:.95,ease:'expo.out',scrollTrigger:{trigger:el,start:'clamp(top 92%)',once:true}}));
-    document.querySelectorAll('.service-heading').forEach(el=>gsap.from(el,{opacity:0,y:48,duration:.95,ease:'power3.out',scrollTrigger:{trigger:el,start:'clamp(top 94%)',once:true}}));
+    document.querySelectorAll('.mission h2,.section-intro h2,.planning h2,.questions h2,.request h2').forEach(el=>gsap.from(el,{y:52,opacity:0,duration:.95,ease:'expo.out',...revealOn(el,'clamp(top 92%)'),clearProps:'transform,opacity'}));
+    document.querySelectorAll('.service-heading').forEach(el=>gsap.from(el,{opacity:0,y:48,duration:.95,ease:'power3.out',...revealOn(el,'clamp(top 94%)'),clearProps:'transform,opacity'}));
   });
   media.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)',()=>{
     document.querySelectorAll('.hero-backdrop .film-video').forEach(el=>gsap.fromTo(el,{yPercent:-3,scale:1.08},{yPercent:3,scale:1.08,ease:'none',scrollTrigger:{trigger:el.closest('.service-chapter,.cinema-hero'),start:'top bottom',end:'bottom top',scrub:1.1}}));
@@ -91,8 +93,8 @@ if(window.gsap&&window.ScrollTrigger){
  motion.add('(prefers-reduced-motion: no-preference)',()=>{
   gsap.from('.hero-copy .eyebrow,.hero-copy h1,.hero-copy .lead,.hero-copy .actions',{opacity:0,y:36,stagger:.13,duration:1.05,ease:'power3.out',delay:.12,clearProps:'transform,opacity'});
   const groups=[['.mission .container','.mission p'],['.area-section .container','.area-section .eyebrow,.area-section h2,.area-section .lead,.area-section p:not(.lead):not(.eyebrow)'],['.planning-grid','.planning dl>div'],['.questions','.questions details'],['.request-grid','.request form'],['.story','.story .section-intro p,.story .story-video,.story>.caption,.story>.button'],['.footer','.footer>div,.footer>.caption'],['.service-page','.service-page>nav,.service-page>.eyebrow,.service-page>h1,.service-page>.lead']];
-  groups.forEach(([trigger,selector])=>{const elements=document.querySelectorAll(selector);if(!elements.length)return;gsap.from(elements,{opacity:0,y:38,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger,start:'clamp(top 88%)',once:true},clearProps:'transform,opacity'});});
-  document.querySelectorAll('.service-page section').forEach(el=>gsap.from(el,{opacity:0,y:32,duration:.85,ease:'power2.out',scrollTrigger:{trigger:el,start:'clamp(top 90%)',once:true},clearProps:'transform,opacity'}));
+  groups.forEach(([trigger,selector])=>{const elements=document.querySelectorAll(selector);if(!elements.length)return;gsap.from(elements,{opacity:0,y:38,stagger:.12,duration:.9,ease:'power3.out',...revealOn(trigger,'clamp(top 88%)'),clearProps:'transform,opacity'});});
+  document.querySelectorAll('.service-page section').forEach(el=>gsap.from(el,{opacity:0,y:32,duration:.85,ease:'power2.out',...revealOn(el,'clamp(top 90%)'),clearProps:'transform,opacity'}));
  });
 }
 
@@ -100,7 +102,7 @@ if(window.gsap&&window.ScrollTrigger){
  const knowledgeMotion=gsap.matchMedia();
  knowledgeMotion.add('(prefers-reduced-motion: no-preference)',()=>{
   const revealed=new WeakSet();
-  function revealKnowledge(container){container.querySelectorAll('.education-intro,.education-card,.education-faq,.education-confirm,.education-sources').forEach((el,index)=>{if(revealed.has(el))return;revealed.add(el);gsap.from(el,{opacity:0,y:28,duration:.75,delay:Math.min(index,2)*.06,ease:'power3.out',scrollTrigger:{trigger:el,start:'clamp(top 95%)',once:true},clearProps:'opacity,transform'});});ScrollTrigger.refresh();}
+  function revealKnowledge(container){container.querySelectorAll('.education-intro,.education-card,.education-faq,.education-confirm,.education-sources').forEach((el,index)=>{if(revealed.has(el))return;revealed.add(el);gsap.from(el,{opacity:0,y:28,duration:.75,delay:Math.min(index,2)*.06,ease:'power3.out',...revealOn(el,'clamp(top 95%)'),clearProps:'opacity,transform'});});ScrollTrigger.refresh();}
   document.querySelectorAll('.service-disclosure').forEach(details=>details.addEventListener('toggle',()=>{if(details.open)revealKnowledge(details);}));
   document.querySelectorAll('.service-page .service-education').forEach(revealKnowledge);
  });
