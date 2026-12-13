@@ -137,4 +137,9 @@ if(window.gsap&&window.ScrollTrigger){
   });
  });
 }
+// Failsafe: a reveal that never fired (missed trigger, restored scroll, back/forward cache) must not leave on-screen content invisible.
+function unstickReveals(){if(!window.gsap)return;document.querySelectorAll('main [style*="opacity"],footer [style*="opacity"]').forEach(el=>{if(!gsap.isTweening(el)&&getComputedStyle(el).opacity==='0'&&onScreen(el))gsap.set(el,{clearProps:'opacity,transform'});});}
+addEventListener('load',()=>setTimeout(unstickReveals,1600));
+addEventListener('pageshow',e=>{if(e.persisted){window.ScrollTrigger?.refresh();setTimeout(unstickReveals,600);}});
+let unstickTimer;addEventListener('scroll',()=>{clearTimeout(unstickTimer);unstickTimer=setTimeout(unstickReveals,700);},{passive:true});
 document.querySelector('.talk-pamela')?.addEventListener('click',()=>document.querySelector('.reception-launcher')?.click());
