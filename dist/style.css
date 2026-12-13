@@ -222,3 +222,8 @@ html body .cinema-hero .button{background-color:rgba(7,27,53,.62);text-shadow:0 
 html body .cinema-hero .button{background:linear-gradient(145deg,rgba(18,78,86,.92),rgba(10,52,70,.92))}
 /* Small phones: avatar + button only, so the bar does not cover the hero copy. */
 @media(max-width:380px){html body .pam .pam-text{display:none}}
+/* Phone feedback (Dec 2026): readable pills, bottom-aligned hero like the chapters, bigger chapter titles, even spacing. */
+html body .button,html body .menu-toggle,html body .reception-launcher,html body .service-index a,html body .service-index a span,html body .service-chapter .explore,html body .assistant-suggestions button,html body .voice-controls #voice-stop{font-family:var(--font-body);font-weight:700;letter-spacing:0}
+html body .cinema-hero{align-items:flex-end}
+html body .service-chapter .explore,html body .chapter-2 .explore{margin-top:32px}
+@media(max-width:700px){html body .cinema-hero{padding-bottom:140px}html body .service-title{font-size:clamp(40px,11vw,52px);line-height:1.08}}
