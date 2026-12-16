@@ -1,78 +1,99 @@
-# Pricing Audit — compassioncaretransport.com (December 2026)
+# Pricing Audit — compassioncaretransport.com (sourced, December 2026)
 
-What the site includes today, and what a US agency would reasonably charge to build it. These are market estimates for small-business web work in 2026, not quotes. Tiers:
-**Freelancer** (solo developer), **Small agency** (2–10 people, the typical local-business buyer), **Mid-market agency** (process, PM, QA, account management).
+Every figure below has a source, listed in §6. Where no published price exists, the line is costed as **hours × a published hourly rate**. The hours are our estimate and are marked **(est. hours)**. Sources are public web pages read via Firecrawl on 2026-12-16; several are vendor blogs with an interest in the numbers they publish. Treat these as market benchmarks, not quotes.
 
-## 1. Feature inventory (verified live)
+## 1. Market anchors
 
-| # | Feature | What's there |
+| Benchmark | Figure | Source |
 |---|---|---|
-| 1 | Custom design and brand system | Custom type (Melodrama), tokens, logo treatment, hero with video, editorial layout |
-| 2 | Core pages | Home, 7 service guides, facilities, privacy, accessibility, service-area hub |
-| 3 | Programmatic local SEO | 45 DFW city pages, unique metadata, canonical, breadcrumbs |
-| 4 | Full Spanish site | `/es/` mirror of all ~54 pages, hreflang pairs, translated forms and assistant |
-| 5 | Structured data and indexing | MedicalBusiness/LocalBusiness, Service, FAQPage, VideoObject, BreadcrumbList JSON-LD; sitemap and video sitemap; robots |
-| 6 | AI video content | 7 service films (10 s each) plus a 15 s company explainer, with posters |
-| 7 | AI voice receptionist ("Pamela") | Real-time voice on Gemini Live, custom prompt with guardrails (no prices, no insurance claims, 911 routing), knowledge base, tools (drive time, ride-request prep), EN/ES |
-| 8 | Ride request intake | Validated serverless endpoint, Resend email, honeypot, rate limit, mailto fallback, CCT reference ID |
-| 9 | Facility referral workflow | B2B form with facility and role fields, recurring schedules |
-| 10 | Drive-time lookup API | Miles, minutes and main roads between two DFW addresses (no paid key) |
-| 11 | Motion layer | GSAP ScrollTrigger reveals, Lenis smooth scroll, reduced-motion fallback |
-| 12 | Accessibility and privacy | Skip link, ARIA dialog, WCAG-minded contrast, accessibility statement, PHI-safe form copy, no ad trackers |
-| 13 | QA and deploy | Node test suite (16 tests), Vercel hosting, custom domain, security headers |
+| Typical web design project on Clutch | **Under $10,000** for most projects; average $38,105 (pulled up by large projects) | [1] Clutch |
+| Small-business buyers' last website spend | 61% spent under $10,000 | [2] theonrep, citing Clutch 2026 |
+| US web designer hourly rate | $108 average, **$100 median** | [3] Web Designer Academy 2026 (103 respondents) |
+| US custom-code hourly rate | Freelancer median **$135**; agency median **$232** | [4] ProjectCostEstimator 2026 |
+| US web design agency listed rate | **$100–149/hr** | [5] Clutch listings, via Haus Advisors |
+| 5–15 page business site | Freelancer **$3,650–7,300** (median $5,200); agency **$6,350–12,750** (median $9,100) | [4] |
+| NEMT-specialist agency (MedFlow Digital) | Monthly plans at **$499 / $899 / $1,499**, website included (5 / 10 / 25 pages) | [6] medflowdigital.com/pricing (published schema prices) |
+| Cheapest NEMT site on the market | Fiverr NEMT WordPress gig, **$100–200** | [7] |
 
-Total: 108 HTML pages and 10 video files.
+## 2. The site, feature by feature
 
-## 2. Build price by feature
+What's live: about 54 English pages (home, 7 services, facilities, privacy, accessibility, 45 DFW city pages), a full Spanish mirror (108 pages total, about 24,000 English words), 8 AI videos, a bilingual real-time voice receptionist, ride and referral intake API, drive-time API, a GSAP motion layer, schema and sitemaps, and a test suite.
 
-| Feature | Freelancer | Small agency | Mid-market |
+| Feature | Low (freelancer) | High (US agency) | How it's priced |
 |---|---|---|---|
-| Design and brand system, home page | $1,500–3,000 | $3,000–6,000 | $6,000–12,000 |
-| Core pages (7 services, facilities, legal) | $700–1,500 | $1,500–3,000 | $3,000–5,000 |
-| 45 programmatic city pages | $900–2,000 | $2,000–4,500 | $4,500–9,000 |
-| Full Spanish localization (~54 pages) | $1,000–2,000 | $2,000–4,000 | $4,000–7,000 |
-| Schema, sitemaps, technical SEO | $300–700 | $700–1,500 | $1,500–3,000 |
-| AI video set (8 clips) | $800–1,500 | $1,500–3,500 | $3,500–7,000 |
-| AI voice receptionist (bilingual, guardrailed, tested) | $2,500–5,000 | $5,000–10,000 | $10,000–20,000 |
-| Ride intake endpoint and email | $400–900 | $900–2,000 | $2,000–3,500 |
-| Facility referral workflow | $300–700 | $700–1,500 | $1,500–3,000 |
-| Drive-time API | $200–500 | $500–1,000 | $1,000–2,000 |
-| Motion layer (GSAP/Lenis) | $500–1,200 | $1,200–3,000 | $3,000–5,000 |
-| Accessibility, privacy, PHI hygiene | $300–700 | $700–1,500 | $1,500–3,500 |
-| QA, tests, deploy, domain | $300–700 | $700–1,500 | $1,500–3,000 |
-| **Total, as built** | **$9,700–20,400** | **$20,400–43,000** | **$43,000–83,000** |
+| Core site, about 12 pages (design, home, 7 services, facilities, legal) | **$3,650** | **$12,750** | Published business-site range [4] |
+| 45 city landing pages | **$2,250** | **$9,000** | Low: 45 × 0.5 h (est. hours) × $100/hr [3]. High: 45 × $200/page, the bottom of the $200–600/page agency rate [8] |
+| Spanish translation (~24,000 words) | **$2,170** | **$3,600** | $0.09/word EN→ES [9][10] to $0.15/word US average [11] |
+| Spanish site build (mirror, hreflang, translated forms) | **$1,000** | **$3,710** | Low: quoted "2–3 days, $1,000" for adding Spanish [12]. High: 16 h (est. hours) × $232/hr [4] |
+| AI voice receptionist (setup) | **$499** | **$10,000** | Low: AgentZap template setup fee [13]. High: agency custom voice agent package, $5,000–10,000 [14] |
+| 8 AI video clips (10–15 s) | **$200** | **$4,000** | Low: 8 × $25 (Fiverr AI video, clips under 30 s) [15]. High: 8 × $500 (top of the $100–500 performance-ad range) [16] |
+| Intake/referral API, drive-time API, motion layer, schema, tests | **$3,000** | **$11,600** | 30–50 h (est. hours) × $100/hr [3] to $232/hr [4] |
+| **Total** | **$12,769** | **$54,660** | |
 
-### Realistic quote
+### Quote by tier
 
-Agencies don't add up line items at full price; they bundle. For what is live today:
+| Tier | How it's worked out | Total |
+|---|---|---|
+| **Freelancer (floor)** | Low column | **≈ $12,800** |
+| **Small agency (realistic)** | Agency median site $9,100 [4]; city pages 45 × 0.75 h (est. hours) × $125/hr (Clutch band midpoint [5]) = $4,220; translation at the $0.13/word median [10] = $3,120; Spanish build 12 h (est. hours) × $125 = $1,500; voice $5,000 (agency floor [14]); video 8 × $100 [16] = $800; APIs, motion, QA 40 h (est. hours) × $125 = $5,000 | **≈ $28,740** |
+| **High (US agency, top rates)** | High column | **≈ $54,700** |
 
-- **Freelancer: $8,000–14,000**
-- **Small agency: $15,000–25,000** ← the most realistic figure for this client
-- **Mid-market agency: $35,000–60,000**
+How this compares:
+- **Above typical SMB spend:** most Clutch web projects and 61% of small-business sites cost under $10k [1][2].
+- **Below Clutch's average web-design project** ($38,105) [1].
+- **About 2–5× a year of a NEMT-specialist plan:** MedFlow's $499–1,499/mo plans come to $6k–18k a year [6]. Those plans don't include a voice agent, a Spanish site or 45 city pages.
 
-The plan's "$6,500–12,000 production-ready" tier is **freelancer pricing for a brochure site**. This build is past that because of the bilingual voice agent, the 90 local and Spanish pages, and the video set.
+## 3. Recurring (monthly)
 
-## 3. Recurring fees agencies charge
+| Item | Range | Source |
+|---|---|---|
+| Hosting and maintenance (managed plan with a person) | **$150–350** | [17] GruffyGoat; standard WP care tier $100–199 [18] |
+| Voice agent management | **$200–2,000** | [14] |
+| Voice receptionist SaaS, for comparison | $24.95 to $1,500+ | [13] TargetDial (13 plans compared) |
+| Local SEO, US agencies | **$500–3,000**; single location $600–1,200 | [19] (WebFX survey of 250 marketers); [8] Arc4 |
+| NEMT-specialist all-in plan | $499 / $899 / $1,499 | [6] |
 
-| Item | Typical monthly |
-|---|---|
-| Hosting, care plan, small edits | $150–400 |
-| Voice agent management (prompt tuning, test suite reruns; model usage billed through) | $200–600 + usage |
-| Local SEO / GBP management (reviews, posts, citations) | $500–1,500 |
-| Content (2–4 blog/landing pages per month, EN + ES) | $600–2,000 |
+**Realistic monthly retainer to quote:** care plan $150–350 plus voice management $200+ = **about $350–550 a month**, or **$850–1,500+** with local SEO.
 
-## 4. Upsells still missing (price if added)
+## 4. Upsells (what this site is missing)
 
-| Add-on | Small-agency price |
-|---|---|
-| Business email on the domain plus DNS (SPF/DKIM/DMARC), and the address swap | $300–600 setup + ~$7/user/month |
-| Fare estimator with the owner's rate card (UI plus pricing module) | $1,200–2,500 |
-| Dispatch/CRM integration (webhook into the dispatch system, SMS confirmations via Twilio) | $2,500–6,000 |
-| BAA-covered intake (HIPAA-eligible forms and email, audit logging) | $1,500–4,000 + vendor fees |
-| Call tracking and analytics dashboard | $500–1,200 |
-| Online scheduling / recurring dialysis calendar | $2,000–5,000 |
-| Downloadable facility capability PDF | $300–800 |
+| Add-on | Vendor cost | Build cost |
+|---|---|---|
+| Business email on the domain | Google Workspace Starter **$7/user/mo** (annual) or $8.40 flexible [20] | 2–4 h (est. hours) × $100–232 = $200–930 |
+| HIPAA forms with a BAA | Jotform Gold **$99/mo** (annual) or $129 monthly, BAA included [21] | 6–10 h (est. hours) = $600–2,320 |
+| SMS ride confirmations (Twilio) | **$0.0083 per message** plus carrier fees [22] | 8–16 h (est. hours) = $800–3,710 |
+| Fare estimator (needs the owner's rate card) | None (drive-time API already exists) | 10–20 h (est. hours) = $1,000–4,640 |
+| Dispatch/CRM webhook | Depends on their dispatch software | 16–40 h (est. hours) = $1,600–9,280 |
 
 ## 5. Bottom line
-- **Sell today's site at $15k–25k** (small-agency rate), plus a **$350–900/month** care and voice plan.
-- **Next upsell package (~$6k–12k):** business email, fare estimator, dispatch/SMS integration and BAA intake. Together these make it an operations tool, not just a marketing site.
+- **Floor:** about **$12.8k**. Below that, the build is being priced like a template site.
+- **Realistic small-agency price:** about **$28.7k**, plus about **$350–550 a month**.
+- **Ceiling:** about **$55k** at top US agency rates.
+- **Weakest numbers:**
+  - The voice-agent range ($499–10,000) spans template SaaS to custom build. This build is custom: bilingual, guardrailed, with tool calls and a test suite.
+  - The "(est. hours)" lines rely on our own hour estimates.
+  - Several sources are vendor blogs.
+
+## 6. Sources (read 2026-12-16)
+1. Clutch, Web Development Pricing Guide (Dec 2026): https://clutch.co/web-developers/pricing; averages also summarized at https://www.digitalapplied.com/blog/website-development-cost-2026-complete-pricing-data
+2. theonrep, "What Small Businesses Actually Pay for Web Design": https://www.theonrep.com/blog/what-small-businesses-actually-pay-for-web-design/
+3. Web Designer Academy, State of Web Designer Pricing 2026: https://webdesigneracademy.com/state-of-web-designer-pricing-2026/
+4. ProjectCostEstimator, Freelance Web Developer Rates 2026: https://projectcostestimator.com/freelance-website-cost
+5. Haus Advisors, Marketing Agency Hourly Rates 2026 (citing Clutch listings): https://www.hausadvisors.com/blog/marketing-agency-pricing
+6. MedFlow Digital pricing: https://www.medflowdigital.com/pricing and https://www.medflowdigital.com/nemt
+7. Fiverr NEMT website gig: https://www.fiverr.com/patconvenient55/create-mobile-medical-transportation-website
+8. Arc4, Local SEO Pricing: https://arc4.com/resources/local-seo-pricing/
+9. GTS Translation rates: https://www.gts-translation.com/translation-services-rates/
+10. Terratra Translation Rate Index 2026: https://terratra.com/translation-rate-index/
+11. Southeast Spanish rates: https://www.sespanish.com/rates/
+12. r/webdev thread on multilingual site cost (anecdotal): https://www.reddit.com/r/webdev/comments/16mkwm/
+13. TargetDial, AI Receptionist Pricing 2026 (13 plans): https://targetdial.co/blog/ai-receptionist-pricing
+14. SuperDupr, AI Automation Agency Pricing 2026: https://superdupr.com/blog/ai-automation-pricing
+15. Fiverr, AI video production cost 2026: https://www.fiverr.com/resources/guides/costs/ai-video-production-cost
+16. Sovran, Video Ad Production Cost 2026: https://sovran.ai/benchmarks/video-ad-production-cost
+17. GruffyGoat, Website Maintenance Cost 2026: https://gruffygoat.com/blog/website-maintenance-cost
+18. Eight Hats, WordPress Care Plans 2026: https://eighthats.com/wordpress-care-plans-pricing-tiers/
+19. UpBusinessCo, Local SEO Services Cost 2026 (cites WebFX survey): https://upbusinessco.com/blogs/local-seo-services-cost/
+20. Google Workspace payment plans: https://knowledge.workspace.google.com/admin/billing/compare-flexible-and-annual-fixed-term-payment-plans
+21. Jotform pricing: https://www.jotform.com/pricing/ (HIPAA/BAA on Gold, per https://webflow.com/blog/hipaa-compliant-form-builders)
+22. Twilio Messaging pricing: https://www.twilio.com/en-us/pricing/messaging
