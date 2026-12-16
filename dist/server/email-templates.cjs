@@ -32,9 +32,9 @@ function page({preheader,hero,body}){
 }
 
 const vehicleLabel=v=>({regular:'Regular van',wheelchair:'Wheelchair-equipped van',lift:'Van with lift'}[v]||v);
-const rows=d=>[['Request #',d.ref],['Passenger',d.name],['Date',d.date],['Pickup time',d.pickupTime],['Pickup address',d.pickup],['Destination',d.destination],['Vehicle',vehicleLabel(d.vehicle)],['Trip',d.journey]];
+const rows=d=>[['Request #',d.ref],['Passenger',d.name],['Date',d.date],['Pickup time',d.pickupTime],['Pickup address',d.pickup],['Destination',d.destination],['Service',d.service],['Vehicle',d.vehicle&&vehicleLabel(d.vehicle)],['Trip',d.journey]];
 
-// d: {ref,name,date,pickupTime?,pickup,destination,vehicle,journey}
+// d: {ref,name,date,pickupTime?,pickup,destination,service?,vehicle?,journey}
 function rideReceived(d){
  const first=esc(String(d.name||'').split(' ')[0]||'there');
  const html=page({preheader:'We have your ride request. Our team will confirm your pickup time.',hero:'pickup',body:`<tr><td align="center" style="padding:40px 40px 8px">${heading('We have your ride request')}<p style="margin:18px 0 0;font:400 15px/1.7 ${SANS};color:#3a4a5c">Thank you, ${first}. Our team is checking availability and will call you to confirm your pickup time. Nothing is booked until we confirm.</p></td></tr><tr><td style="padding:0 40px">${tracker(0)}${details(rows(d))}</td></tr><tr><td align="center" style="padding:0 40px 40px">${button('Call '+PHONE,TEL)}<p style="margin:18px 0 0;font:400 13px/1.6 ${SANS};color:${C.muted}">Need to change something? Reply to this email or call us.</p></td></tr>`});

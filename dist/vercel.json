@@ -33,6 +33,11 @@
       "source": "/services/:slug/index.html",
       "destination": "/services/:slug/",
       "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": false
     }
   ],
   "headers": [

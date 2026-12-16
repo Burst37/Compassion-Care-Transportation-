@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compassion Care fixes</title>
+<meta name="claude:search" content="A one-page summary of the fixes and upgrades made to the Compassion Care Transport website: each fix in plain words, the hours it takes, its low-end market price and agency comparisons. Navy and teal brand colours with a photo of a driver greeting riders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06142a);--ink:light-dark(#071b35,#eaf4f6);--soft:light-dark(#4a5a6c,#a9bccb);--line:light-dark(#dbe7ea,#1c3452);--panel:light-dark(#f2f8f9,#0b2140);--navy:#071b35;--teal:#087e81;--mint:#65d9cb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+p{max-width:68ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero img{width:100%;height:auto;display:block;border-radius:6px}
+.hero p{color:#c9dbe6;font-size:17px}
+.big{font:700 clamp(52px,8vw,96px)/1 Inter,sans-serif;color:var(--mint);margin:18px 0 4px;letter-spacing:-.02em}
+.note{font-size:14px;color:var(--soft)}.hero .note{color:#9fb6c7}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:20px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.item b{font-size:17px}.item span{grid-column:1;color:var(--soft);font-size:15px}
+.item em{font-style:normal;font-weight:700;font-size:18px;grid-row:1/3;grid-column:2;color:var(--teal);align-self:start}
+.item.new b::after{content:"Added this week";margin-left:8px;font:600 12px/1 Inter;padding:3px 7px;border-radius:99px;background:var(--mint);color:var(--navy);vertical-align:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-top:3px solid var(--ink);padding-top:14px;margin-top:4px;font-weight:700;font-size:20px}
+.cmp{background:var(--panel)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;align-items:center;margin:18px 0}
+.row div:last-child{display:flex;align-items:center;gap:10px}
+.bar{height:26px;border-radius:3px;background:var(--line);flex:none}
+.row.you .bar{background:var(--teal)}.row.you{font-weight:700}
+.row small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+.month{font:700 40px/1 Inter;color:var(--teal);margin:6px 0}
+footer{background:var(--navy);color:#9fb6c7;font-size:14px}
+footer a{color:var(--mint)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.price{font:700 clamp(64px,10vw,120px)/1 Inter,sans-serif;color:var(--mint);margin:14px 0 0;letter-spacing:-.03em}
+.strike{text-decoration:line-through;color:#9fb6c7;font-weight:600;font-size:22px}
+.item i{font-style:normal;color:var(--soft);font-size:14px;grid-column:1}
+</style></head><body>
+<section class="band hero"><div class="wrap">
+<div>
+<h1>What these fixes cost on the open market</h1>
+<p>Every item on the fix plan was checked against the live site, and everything still missing has been built. This is what that work costs from a web designer, a freelance developer or an agency.</p>
+<div class="price">$1,750</div>
+<p>Low end of the market. Up to about <b>$4,060</b> at a typical agency.</p>
+<p class="note">About 17½ hours of work, priced at published US hourly rates.</p>
+</div>
+<img src="hero.jpg" width="1200" height="676" alt="A Compassion Care driver greeting two riders beside a branded van">
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What was fixed and added</h2>
+<p>Each line is priced at the $100/hour US web designer median, the low end of the market.</p>
+<div class="items" id="items"></div>
+<div class="total"><span>Low-end market price</span><span>$1,750</span></div>
+</div></section>
+
+<section class="band cmp"><div class="wrap">
+<h2>What this would cost elsewhere</h2>
+<div id="bars"></div>
+<p class="note">Same 17½ hours at each rate. Freelancer and agency medians come from ProjectCostEstimator 2026; the $100 median comes from Web Designer Academy 2026.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>Already in good shape</h2>
+<p>The live site was checked on phone, tablet and desktop. Pages load fully, nothing hides behind the chat button, and there are no errors. Those items on the plan were already fixed, and are not counted here.</p>
+</div>
+<div>
+<h2>Next, when you're ready</h2>
+<ul>
+<li><b>Prices on the site</b>, once you share your rate card.</li>
+<li><b>Receipts to every rider</b>, after a quick email-domain setup.</li>
+<li><b>HIPAA-ready intake</b>, if you take broker or Medicaid trips with medical details.</li>
+<li><b>Business email</b> on your own domain.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Rates are public benchmarks read in December 2026: Web Designer Academy ($100/hour median US web designer), ProjectCostEstimator (freelancer median $135/hour, agency median $232/hour). Hours are our estimates for this scope.</p></div></footer>
+
+<script>{
+const items=[
+ ['Ride receipts for you and your riders','Your branded receipt design now actually sends. You get an office copy with every detail, riders get a receipt, and there\'s an email field on all 90 forms',6],
+ ['Questions page in English and Spanish','26 answers on cost, insurance, booking, vehicles and wheelchairs, marked up so Google and AI assistants can quote you',3],
+ ['AI-search setup','An llms.txt summary for AI assistants, Questions links across 107 pages, and sitemap updates',1],
+ ['Reference number on every request','Each request gets a number like CCT-4F2A9B, shown on screen and in the email, so calls are easy to match',1],
+ ['Privacy notice at every submit button','On all 90 forms in both languages, so riders know what to share and what to leave out',2],
+ ['Medical business listing for Google','Your structured data now tells search engines you\'re a medical business, not just a company',1],
+ ['Broken link fixed','compassioncaretransport.com/services showed a "page not found"; it now goes to your services',0.5],
+ ['Full check of the live site','Every item on the fix plan tested on phone, tablet and desktop, with no errors found',2],
+ ['Handoff notes and safe settings file','A record of every change and a settings template, so keys never sit in the code',1]];
+document.getElementById('items').innerHTML=items.map(([t,d,h])=>`<div class="item"><b>${t}</b><em>$${(h*100).toLocaleString('en-US')}</em><span>${d}</span><i>${h} ${h===1?'hour':'hours'}</i></div>`).join('');
+const bars=[['Low end of the market','$100/hour median web designer',1750,1],['Freelance developer','$135/hour median',2363],['Agency','$232/hour median',4060]];
+document.getElementById('bars').innerHTML=bars.map(([t,s,v,y])=>`<div class="row${y?' you':''}"><div>${t}<small>${s}</small></div><div><div class="bar" style="width:${v/4060*80}%"></div>$${v.toLocaleString('en-US')}</div></div>`).join('');
+}</script>
+</body></html>

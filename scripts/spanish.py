@@ -42,7 +42,7 @@ CHROME = [
     ('<h2>Refer a<br>patient ride.</h2>', '<h2>Solicite el viaje<br>de un paciente.</h2>'),
     ('<p>For discharge planners, case managers and facility staff.</p>', '<p>Para planificadores de alta, administradores de casos y personal de centros.</p>'),
     ('Send your details to our team or call 214-566-3869. Transportation is confirmed directly by the team.', 'Envíe sus datos a nuestro equipo o llame al 214-566-3869. El viaje lo confirma directamente el equipo.'),
-    ('>Your name<', '>Su nombre<'), ('>Passenger name<', '>Nombre del pasajero<'), ('>Contact phone<', '>Teléfono de contacto<'),
+    ('>Your name<', '>Su nombre<'), ('>Passenger name<', '>Nombre del pasajero<'), ('>Contact phone<', '>Teléfono de contacto<'), ('>Email for your receipt (optional)<', '>Correo para su recibo (opcional)<'),
     ('>Facility or practice<', '>Centro o consultorio<'), ('>Your role<', '>Su cargo<'), ('placeholder="Discharge planner, case manager…"', 'placeholder="Planificador de alta, administrador de casos…"'),
     ('>Transportation service<', '>Servicio de transporte<'), ('>Pickup address<', '>Dirección de recogida<'), ('>Destination<', '>Destino<'),
     ('>Required arrival<', '>Hora de llegada<'), ('>Return journey<', '>Viaje de regreso<'), ('>Mobility and access needs<', '>Necesidades de movilidad y acceso<'),

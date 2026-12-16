@@ -87,7 +87,7 @@ def crumbs(*items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': ORIGIN + p} for i, (n, p) in enumerate(items)]}
 
 
-ORG = {'@type': 'LocalBusiness', '@id': ORIGIN + '/#organization', 'name': 'Compassion Care Transport', 'telephone': '+1-214-566-3869', 'url': ORIGIN + '/'}
+ORG = {'@type': ['MedicalBusiness', 'LocalBusiness'], '@id': ORIGIN + '/#organization', 'name': 'Compassion Care Transport', 'telephone': '+1-214-566-3869', 'url': ORIGIN + '/'}
 urls = []
 
 for key, name, county, areas, near in CITIES:
@@ -139,7 +139,7 @@ urls.append(page('/for-facilities/', 'Patient Transportation for Hospitals & Fac
 es_form = FORM
 for en, es in [('<h2>Let’s plan<br>your ride.</h2>', '<h2>Planeemos<br>su viaje.</h2>'), ('<p>Start with the trip details.</p>', '<p>Empiece con los detalles del viaje.</p>'),
                ('Send your details to our team or call 214-566-3869. Transportation is confirmed directly by the team.', 'Envíe sus datos a nuestro equipo o llame al 214-566-3869. El viaje lo confirma directamente el equipo.'),
-               ('>Your name<', '>Su nombre<'), ('>Contact phone<', '>Teléfono de contacto<'), ('>Transportation service<', '>Servicio de transporte<'),
+               ('>Your name<', '>Su nombre<'), ('>Contact phone<', '>Teléfono de contacto<'), ('>Email for your receipt (optional)<', '>Correo para su recibo (opcional)<'), ('>Transportation service<', '>Servicio de transporte<'),
                ('>Pickup address<', '>Dirección de recogida<'), ('>Destination<', '>Destino<'), ('>Required arrival<', '>Hora de llegada<'), ('>Return journey<', '>Viaje de regreso<'),
                ('>Mobility and access needs<', '>Necesidades de movilidad y acceso<'),
                ('Walking aids, wheelchair type or pickup access. Please leave out medical records.', 'Andadera, tipo de silla de ruedas o acceso. Por favor no incluya expedientes médicos.'),
