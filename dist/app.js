@@ -45,7 +45,7 @@ document.querySelector('#ride-form')?.addEventListener('submit',async e=>{
  const button=form.querySelector('button[type=submit]');button.disabled=true;status.textContent=es?'Enviando…':'Sending…';
  try{
   const r=await fetch('/api/ride-request/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(d),lang:es?'es':'en'})});
-  if(r.ok){const ref=(await r.json().catch(()=>({}))).reference||'';form.reset();window.va?.('event',{name:'ride_request_sent'});status.textContent=(ref?(es?'Referencia '+ref+'. ':'Reference '+ref+'. '):'')+(es?'Solicitud enviada. Nuestro equipo le llamará para confirmar. Su viaje se confirma solo cuando el equipo responde.':'Request sent. Our team will call you to confirm. Your ride is confirmed only after the team responds.');return;}
+  if(r.ok){const j=await r.json().catch(()=>({})),ref=j.reference||'';form.reset();window.va?.('event',{name:'ride_request_sent'});status.textContent=(ref?(es?'Referencia '+ref+'. ':'Reference '+ref+'. '):'')+(es?'Solicitud enviada. Nuestro equipo le llamará para confirmar. Su viaje se confirma solo cuando el equipo responde.':'Request sent. Our team will call you to confirm. Your ride is confirmed only after the team responds.')+(j.receiptSent?(es?' Le enviamos un recibo por correo.':' A receipt is on its way to your email.'):'');return;}
  }catch{}finally{button.disabled=false;}
  document.querySelector('#request-summary').textContent=text;document.querySelector('#request-summary').hidden=false;
  const email=document.querySelector('#email-request');email.href='mailto:Compassioncaretransport@yahoo.com?subject='+encodeURIComponent('Ride request — '+d.get('service'))+'&body='+encodeURIComponent(text);email.hidden=false;

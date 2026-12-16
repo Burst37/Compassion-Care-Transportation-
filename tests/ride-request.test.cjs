@@ -27,3 +27,24 @@ test('sends one email to the business when configured',async()=>{
  assert.match(r.body.reference,/^CCT-[0-9A-F]{6}$/);assert.match(sent.body.subject,new RegExp(r.body.reference));
  delete process.env.RESEND_API_KEY;
 });
+test('sends office copy to owner and branded receipt to the client',async()=>{
+ process.env.RESEND_API_KEY='test';const sent=[];
+ global.fetch=async(url,opts)=>{sent.push(JSON.parse(opts.body));return {ok:true};};
+ const r=await call({...ok,email:'ann@example.com',return:'Return ride needed',needs:'Uses a walker'});
+ assert.equal(r.code,200);assert.equal(r.body.receiptSent,true);assert.equal(sent.length,2);
+ const [owner,client]=sent;
+ assert.deepEqual(owner.to,['Compassioncaretransport@yahoo.com']);assert.equal(owner.reply_to,'ann@example.com');
+ assert.match(owner.html,/Office copy[\s\S]*Uses a walker[\s\S]*We have your ride request/);
+ assert.deepEqual(client.to,['ann@example.com']);assert.match(client.html,new RegExp(r.body.reference));
+ assert.match(client.html,/Tuesday, January 1, arrive by 9:00 AM/);assert.match(client.html,/Wheelchair-equipped van/);
+ assert.doesNotMatch(client.html,/Uses a walker/); // access needs stay off the client copy
+ assert.equal((await call({...ok,email:'not-an-email'})).code,400);
+ delete process.env.RESEND_API_KEY;
+});
+test('client receipt failure does not fail the request',async()=>{
+ process.env.RESEND_API_KEY='test';let n=0;
+ global.fetch=async()=>({ok:++n===1,status:403});
+ const r=await call({...ok,email:'ann@example.com'});
+ assert.equal(r.code,200);assert.equal(r.body.receiptSent,false);
+ delete process.env.RESEND_API_KEY;
+});
