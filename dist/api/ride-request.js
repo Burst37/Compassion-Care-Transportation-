@@ -1,5 +1,6 @@
 // Emails a ride request to the business via Resend. Without RESEND_API_KEY it returns 503 and the page falls back to the visitor's email app.
 const buckets=new Map();
+const ref=()=>'CCT-'+require('node:crypto').randomBytes(3).toString('hex').toUpperCase();
 const FIELDS={'passenger-name':120,'contact-phone':40,service:80,pickup:300,destination:300,arrival:40,return:40,needs:1200,facility:160,role:120,lang:5};
 const REQUIRED=['passenger-name','contact-phone','service','pickup','destination','arrival'];
 function clean(body){
@@ -8,8 +9,8 @@ function clean(body){
  if(REQUIRED.some(k=>!out[k])||!/\d{7}/.test(out['contact-phone'].replace(/\D/g,'')))return null;
  return out;
 }
-function summary(d){
- return ['Compassion Care Transport ride request'+(d.facility?' (facility referral)':''),
+function summary(d,id){
+ return ['Compassion Care Transport ride request '+id+(d.facility?' (facility referral)':''),
   'Name: '+d['passenger-name'],'Phone: '+d['contact-phone'],'Service: '+d.service,'Pickup: '+d.pickup,'Destination: '+d.destination,
   'Required arrival: '+d.arrival,'Journey: '+(d.return||'Not supplied'),'Access needs: '+(d.needs||'Not supplied'),
   ...(d.facility?['Facility: '+d.facility,'Referrer role: '+(d.role||'Not supplied')]:[]),
@@ -30,12 +31,13 @@ module.exports=async(req,res)=>{
  if(buckets.size>10000)for(const [k,v]of buckets)if(v.until<now)buckets.delete(k);
  let b=buckets.get(ip);if(!b||b.until<now)b={count:0,until:now+3600000};
  buckets.set(ip,b);if(++b.count>5){res.setHeader('Retry-After','3600');return res.status(429).json({error:'Too many requests. Please call 214-566-3869.'});}
+ const id=ref();
  try{
   const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),
    body:JSON.stringify({from:process.env.RIDE_REQUEST_FROM||'Compassion Care Website <onboarding@resend.dev>',to:[process.env.RIDE_REQUEST_TO||'Compassioncaretransport@yahoo.com'],
-    subject:'Ride request: '+d.service+' for '+d['passenger-name'],text:summary(d)})});
+    subject:'Ride request '+id+': '+d.service+' for '+d['passenger-name'],text:summary(d,id)})});
   if(!r.ok){console.error('Email provider failure',r.status);return res.status(502).json({code:'EMAIL_FAILED'});}
-  return res.json({ok:true});
+  return res.json({ok:true,reference:id});
  }catch{return res.status(502).json({code:'EMAIL_FAILED'});}
 };
-module.exports.clean=clean;
+module.exports.clean=clean;module.exports.ref=ref;

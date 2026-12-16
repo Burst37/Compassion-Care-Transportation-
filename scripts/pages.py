@@ -87,7 +87,7 @@ def crumbs(*items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': ORIGIN + p} for i, (n, p) in enumerate(items)]}
 
 
-ORG = {'@type': 'LocalBusiness', '@id': ORIGIN + '/#organization', 'name': 'Compassion Care Transport', 'telephone': '+1-214-566-3869', 'url': ORIGIN + '/'}
+ORG = {'@type': ['MedicalBusiness', 'LocalBusiness'], '@id': ORIGIN + '/#organization', 'name': 'Compassion Care Transport', 'telephone': '+1-214-566-3869', 'url': ORIGIN + '/'}
 urls = []
 
 for key, name, county, areas, near in CITIES:

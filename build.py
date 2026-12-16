@@ -33,7 +33,7 @@ def footer():
 def doc(title,desc,path,body,schema):
     graph=schema.get('@graph',[])
     for item in graph:
-        if item.get('@type')=='Organization':
+        if item.get('@id','').endswith('/#organization'):
             item.update({'logo':ORIGIN+'/assets/brand-transparent-light.png','description':'Non-emergency medical transportation serving Dallas–Fort Worth for ambulatory and wheelchair passengers, appointments, discharge and facility journeys.','contactPoint':{'@type':'ContactPoint','contactType':'Transportation inquiries','telephone':'+1-214-566-3869','email':'Compassioncaretransport@yahoo.com'},'knowsAbout':[service['title'] for service in SERVICES]})
         if item.get('@type')=='WebSite':item.update({'@id':ORIGIN+'/#website','publisher':{'@id':ORIGIN+'/#organization'},'inLanguage':'en-US'})
         if item.get('@type')=='Service':item.update({'serviceType':item['name'],'availableChannel':{'@type':'ServiceChannel','servicePhone':{'@type':'ContactPoint','telephone':'+1-214-566-3869'},'serviceUrl':item['url']}})
@@ -52,7 +52,7 @@ def video_schema(s):
     from datetime import datetime,timezone
     return [{'@type':'VideoObject','@id':ORIGIN+'/services/'+s['slug']+'/#film','name':s['title']+' service film','description':s['summary'],'thumbnailUrl':[ORIGIN+'/assets/'+s['key']+'.webp'],'contentUrl':VIDEO_SOURCES.get(s['key'],ORIGIN+'/assets/'+s['key']+'.mp4'),'duration':'PT10S','uploadDate':datetime.fromtimestamp(video.stat().st_mtime,timezone.utc).isoformat(),'publisher':{'@id':ORIGIN+'/#organization'}}]
 
-BASE={'@type':'Organization','@id':ORIGIN+'/#organization','name':'Compassion Care Transport','telephone':'+1-214-566-3869','email':'Compassioncaretransport@yahoo.com','url':ORIGIN+'/','areaServed':{'@type':'Place','name':'Dallas–Fort Worth, Texas'}}
+BASE={'@type':['MedicalBusiness','LocalBusiness'],'@id':ORIGIN+'/#organization','name':'Compassion Care Transport','telephone':'+1-214-566-3869','email':'Compassioncaretransport@yahoo.com','url':ORIGIN+'/','areaServed':{'@type':'Place','name':'Dallas–Fort Worth, Texas'}}
 hero=SERVICES[0]
 hero_html='''<main id="main"><section class="hero cinema-hero"><span class="film hero-backdrop" data-film><img src="/assets/hero.webp" alt="Compassion Care Transport morning pickup" width="1672" height="941" fetchpriority="high"><video class="film-video" muted playsinline loop preload="metadata" poster="/assets/hero.webp" data-video="/assets/hero.mp4" aria-hidden="true"></video></span><a class="hero-brand" href="/" aria-label="Compassion Care Transport home"><img src="/assets/brand-transparent-light.png" alt="Compassion Care Transport" width="210" height="140"></a><div class="hero-shade"></div><div class="hero-copy container"><p class="eyebrow">DALLAS–FORT WORTH · NON-EMERGENCY TRANSPORTATION</p><h1>Care in<br>every mile.</h1><p class="lead">Compassionate rides for appointments,<br>ongoing care and the journey home.</p><div class="actions"><a class="button" href="#request">Request a ride <span aria-hidden="true">↗</span></a><a class="quiet-link" href="#services">Explore our services ↓</a></div></div><div class="hero-bottom container"><span>Compassion in Every Ride.</span><button class="motion-toggle" type="button" aria-pressed="false">Pause films</button></div></section>'''
 schema={'@context':'https://schema.org','@graph':[BASE,{'@type':'WebSite','name':'Compassion Care Transport','telephone':'+1-214-566-3869','email':'Compassioncaretransport@yahoo.com','url':ORIGIN+'/','publisher':{'@id':ORIGIN+'/#organization'}}]}

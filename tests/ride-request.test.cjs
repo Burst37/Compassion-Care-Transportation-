@@ -24,5 +24,6 @@ test('sends one email to the business when configured',async()=>{
  assert.equal(r.code,200);assert.equal(sent.url,'https://api.resend.com/emails');
  assert.deepEqual(sent.body.to,['Compassioncaretransport@yahoo.com']);
  assert.match(sent.body.text,/Facility: Sunrise Care/);
+ assert.match(r.body.reference,/^CCT-[0-9A-F]{6}$/);assert.match(sent.body.subject,new RegExp(r.body.reference));
  delete process.env.RESEND_API_KEY;
 });
