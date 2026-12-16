@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compassion Care website value</title>
-<meta name="claude:search" content="A one-page value summary for the Compassion Care Transport website: every feature that was built, what each would cost at the lowest published market rates, and how the build compares with template sites, specialist plans and agencies. Navy and teal brand colours with a photo of a driver greeting riders.">
+<meta name="claude:search" content="A plain-language breakdown of every feature on the Compassion Care Transport website, what each one does, and what it would cost on the open market at low, mid and high rates, with the total build cost and monthly running costs. Navy and teal brand colours with a photo of a driver greeting riders.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,68 +38,95 @@ ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
 footer{background:var(--navy);color:#9fb6c7;font-size:14px}
 footer a{color:var(--mint)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tiers div{background:var(--panel);border-radius:4px;padding:8px 10px}
+.tiers small{display:block;color:var(--soft);font-size:13px}
+.tiers b{font-size:17px}.tiers div:first-child b{color:var(--teal)}
+.feat{padding:22px 0;border-top:1px solid var(--line)}
+.feat h3{margin:0 0 6px;font-size:19px}
+.feat p{margin:0 0 4px;color:var(--soft)}
+.feat .how{font-size:13px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.sum div{border-top:3px solid var(--mint);padding-top:10px}
+.sum small{display:block;color:#9fb6c7;font-size:14px}
+.sum b{font:700 clamp(28px,4.4vw,48px)/1.1 Inter,sans-serif;color:#fff}
+.sum div:first-child b{color:var(--mint)}
+.feats{columns:2 420px;column-gap:48px}.feat{break-inside:avoid}
 </style></head><body>
-
 <section class="band hero"><div class="wrap">
 <div>
-<h1>Your website, priced at the market's lowest rates</h1>
-<p>What has been built for Compassion Care Transport, costed line by line at the <b>bottom</b> of published agency and freelancer prices.</p>
-<div class="big">$13,800</div>
-<p class="note">Build value at low-end market rates (exact sum $13,769). Mid-market agencies charge about twice this; top US agencies, about four times.</p>
+<h1>What a website like yours costs on the open market</h1>
+<p>Here is every feature on compassioncaretransport.com in plain words, and what you'd pay a web designer, a freelance developer or an agency to build it.</p>
+<div class="sum" id="sum"></div>
+<p class="note">Low = the cheapest published prices. Mid = typical freelancer or agency rates. High = established US agencies.</p>
 </div>
 <img src="hero.jpg" width="1200" height="676" alt="A Compassion Care driver greeting two riders beside a branded van">
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>What you're getting</h2>
-<p>110 pages in English and Spanish, a voice receptionist, and the systems behind the ride form. Each line uses the lowest price we could find a real vendor publishing.</p>
-<div class="items" id="items"></div>
-<div class="total"><span>Total, low-end market value</span><span>$13,769</span></div>
+<h2>Every feature, and what it costs</h2>
+<p>14 features, with what each one does for your business and how it's priced.</p>
+<div class="feats" id="feats"></div>
+<div class="total"><span>Total build</span><span id="tot"></span></div>
 </div></section>
 
 <section class="band cmp"><div class="wrap">
 <h2>How that compares</h2>
-<p>Most medical transport companies get one of the first two options below. You got what agencies charge five figures for.</p>
+<p>Most medical transport companies get one of the first two options. Neither comes with a voice receptionist, a Spanish site or city pages.</p>
 <div id="bars"></div>
-<p class="note">Specialist plan: MedFlow Digital's entry plan is $499 a month for a 5-page site, with no voice receptionist, no Spanish site and no city pages. Agency figures are this same build at mid and top US rates.</p>
+<p class="note">Template: Fiverr NEMT website gig, $100–200. Specialist plan: MedFlow Digital's entry plan, $499 a month for a 5-page site you rent rather than own.</p>
 </div></section>
 
 <section class="band"><div class="wrap cols">
 <div>
-<h2>Keeping it running</h2>
-<div class="month">$300/mo</div>
-<p>Low-end market rate for a managed care plan ($100) plus voice receptionist management ($200). Add local SEO from $500 a month when you want to push rankings.</p>
+<h2>Running it each month</h2>
+<div id="month"></div>
+<p class="note">Hosting and care plans run $100–350 a month (GruffyGoat, Eight Hats). Managing an AI voice agent runs $200–2,000 a month (SuperDupr). Mid is the middle of each range. Local SEO is extra, from $500 a month (WebFX survey).</p>
 </div>
 <div>
-<h2>Ready when you are</h2>
-<p>These switch on as soon as you send the details:</p>
+<h2>What's not included yet</h2>
+<p>These need details from you before they can go live, so they aren't counted above:</p>
 <ul>
-<li><b>Prices on the site</b> and an instant fare estimate, once you share your rate card.</li>
-<li><b>Ride receipts to every rider</b>, once the domain is verified for email (about 10 minutes of DNS).</li>
-<li><b>HIPAA-ready intake forms</b>, if you start taking broker or Medicaid trips with medical details.</li>
-<li><b>Business email</b> on compassioncaretransport.com, and text-message ride confirmations.</li>
+<li><b>Prices on the site</b> and an instant fare estimate, from your rate card.</li>
+<li><b>Ride receipts to every rider</b>, after a quick email-domain setup.</li>
+<li><b>HIPAA-ready intake</b>, if you take broker or Medicaid trips with medical details.</li>
+<li><b>Business email</b> on compassioncaretransport.com, and text-message confirmations.</li>
 </ul>
 </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Prices are public market benchmarks read in December 2026, not quotes: Clutch, Web Designer Academy, ProjectCostEstimator, MedFlow Digital, Arc4, GTS and Terratra translation rates, AgentZap, SuperDupr, Fiverr, GruffyGoat, Eight Hats and WebFX. Where no vendor publishes a price, the line is estimated hours at the $100/hour US median for web designers. The full sourced audit, with all 22 sources, is available on request.</p>
+<p>How the prices were set. Fixed-price items use published price ranges. Everything else is estimated hours × a published hourly rate: $100 (US web designer median, Web Designer Academy 2026), $135 (freelance developer median) and $232 (agency median), both from ProjectCostEstimator 2026. Other sources: business-site price ranges (ProjectCostEstimator), agency per-page rates (Arc4), English-to-Spanish translation at $0.09–0.15 a word (GTS, Terratra, Southeast Spanish), AI receptionist setup (AgentZap via TargetDial) and custom voice agents (SuperDupr), AI video (Fiverr, Sovran). All read in December 2026. These are market benchmarks, not quotes.</p>
 </div></footer>
 
 <script>{
-const items=[
- ['Custom-designed core site','Home, 7 service pages, facilities, privacy and accessibility, built to your brand',3650],
- ['45 city pages','Dallas, Arlington, Allen, Garland and 41 more, so people searching their own city find you',2250],
- ['Spanish translation','About 24,000 words translated, every page and form',2170],
- ['Full Spanish website','A mirror of the English site, with the language links search engines need',1000],
- ['Pamela, your AI receptionist','Talks with visitors in English or Spanish, day or night, and fills in their ride request',499],
- ['8 cinematic video clips','Your vans, drivers and riders in motion across the site',200],
- ['Ride requests and the tech underneath','Request and facility referral forms, drive-time lookup, motion design, Google structured data, automated tests',3000],
- ['Branded ride receipts','Every request gets a reference number; you get an office copy with the full details, riders get a branded receipt',600,1],
- ['Questions page and AI-search setup','Answers on cost, insurance, booking and vehicles in both languages, marked up for Google and AI assistants',400,1]];
-const $=n=>'$'+n.toLocaleString('en-US');
-document.getElementById('items').innerHTML=items.map(([t,d,p,n])=>`<div class="item${n?' new':''}"><b>${t}</b><em>${$(p)}</em><span>${d}</span></div>`).join('');
-const bars=[['Template site','Fiverr NEMT site',200],['Specialist plan, one year','5-page site you rent, $499/mo',5988],['Your website','At low-end market rates',13769,1],['Same build, mid-market agency','About twice the low end',28700],['Same build, top US agency','About four times the low end',54700]];
-document.getElementById('bars').innerHTML=bars.map(([t,s,v,y])=>`<div class="row${y?' you':''}"><div>${t}<small>${s}</small></div><div><div class="bar" style="width:${Math.max(1,v/54700*80)}%"></div>${$(v)}</div></div>`).join('');
+// [name, what it does, low, mid, high, how priced]; h = hours priced at $100 / $135 / $232
+const h=(n)=>[n*100,n*135,n*232,n+' hours × $100 / $135 / $232 an hour'];
+const F=[
+ ['Custom design and core pages','A site designed around your brand, not a template: home page, 7 service pages (wheelchair, ambulatory, dialysis, doctor visits, hospital discharges, rehabilitation, care facilities), a page for hospitals and care homes, your mission, privacy and accessibility pages. Works on phones, tablets and computers.',3650,9100,12750,'Published price for a 5–15 page business site: freelancer low, agency median, agency high'],
+ ['42 city pages and a service-area hub','A page for each city you serve (Dallas, Fort Worth, Arlington, Garland, Plano and 37 more), so people who search for rides in their own town find you.',2150,2903,8600,'Low and mid: 30 minutes a page at $100 and $135 an hour. High: $200 a page, the bottom of agency per-page rates'],
+ ['Spanish translation','About 24,000 words translated: every page, button and form.',2170,2890,3610,'24,000 words at $0.09, $0.12 and $0.15 a word'],
+ ['A full Spanish website','55 Spanish pages that mirror the English site, a language switch on every page, Spanish forms, and the tags that tell Google which language each page is in.',1000,2160,3710,'Low: a published $1,000 quote for adding Spanish. Mid and high: 16 hours at $135 and $232'],
+ ['Pamela, a voice receptionist','A live AI receptionist on the site who talks with visitors out loud in English or Spanish, at any hour. She answers questions, fills in the ride request for them, sends emergencies to 911, never makes up prices, and can chat about the Cowboys, Mavericks, Rangers and Stars.',499,5000,10000,'Low: template AI receptionist setup fee. Mid and high: custom voice agent from an agency, $5,000–10,000'],
+ ['9 video clips','Short cinematic videos of your vans, drivers and riders on the home page and each service page, plus a company explainer.',225,900,4500,'9 clips at $25 (freelance AI video), $100 and $500 (ad production range)'],
+ ['Ride request and facility referral forms','Riders, families and hospital staff send trip requests straight to your inbox. Built-in spam protection, a limit on repeat submissions, and a fallback to the visitor\'s own email app if anything is down.',...h(8)],
+ ['Reference numbers and branded receipts','Every request gets a number like CCT-4F2A9B. You get an office copy with the full details; riders who give an email get a branded receipt with a ride tracker. A matching "ride confirmed" email is designed and ready.',...h(7)],
+ ['Drive-time lookup','Works out the driving time between pickup and destination so trips can be planned around arrival times.',...h(5)],
+ ['Motion design','Smooth scrolling and animated sections that make the site feel polished, switched off automatically for visitors who prefer less motion.',...h(8)],
+ ['Google and AI search setup','Behind-the-scenes labels on every page that tell Google you\'re a medical business, plus your services, cities, videos and answers; sitemaps for pages and videos; and a summary file written for AI assistants like ChatGPT.',...h(7)],
+ ['Questions page in English and Spanish','26 answers on cost, insurance, booking, vehicles and wheelchairs, set up so Google and AI assistants can quote them directly.',...h(3)],
+ ['Privacy and safety','A privacy notice beside every submit button, a full privacy page, forms that never ask for diagnoses or insurance numbers, and passwords and keys kept out of the site\'s code.',...h(3)],
+ ['Testing and analytics','Automated tests that check the ride forms and emails, a full check on phone, tablet and desktop, and visitor analytics.',...h(6)]];
+const $=n=>'$'+Math.round(n).toLocaleString('en-US');
+const sum=[0,1,2].map(i=>F.reduce((a,f)=>a+f[2+i],0));
+document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat"><h3>${f[0]}</h3><p>${f[1]}</p><div class="tiers">${['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(f[2+i])}</b></div>`).join('')}</div><p class="how">${f[5]}</p></div>`).join('');
+document.getElementById('tot').textContent=sum.map($).join('  ·  ');
+document.getElementById('sum').innerHTML=['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(sum[i])}</b></div>`).join('');
+const bars=[['Template site','Fiverr NEMT site',200],['Specialist plan, first year','5-page site you rent',5988],['A site like yours, low','Cheapest published rates',sum[0],1],['A site like yours, mid','Typical rates',sum[1],1],['A site like yours, high','Established US agency',sum[2],1]];
+document.getElementById('bars').innerHTML=bars.map(([t,s,v,y])=>`<div class="row${y?' you':''}"><div>${t}<small>${s}</small></div><div><div class="bar" style="width:${Math.max(1,v/sum[2]*80)}%"></div>${$(v)}</div></div>`).join('');
+const M=[['Hosting and care plan',100,225,350],['Voice receptionist management',200,1100,2000]];
+const mt=[0,1,2].map(i=>M.reduce((a,m)=>a+m[1+i],0));
+document.getElementById('month').innerHTML=`<div class="tiers">${['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(mt[i])}/mo</b></div>`).join('')}</div>`;
+console.log(sum,mt);
 }</script>
 </body></html>
