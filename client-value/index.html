@@ -45,6 +45,7 @@ footer a{color:var(--mint)}
 .feat{padding:22px 0;border-top:1px solid var(--line)}
 .feat h3{margin:0 0 6px;font-size:19px}
 .feat p{margin:0 0 4px;color:var(--soft)}
+.proof{background:light-dark(#e6f6f3,#0d3036);border-left:4px solid var(--teal);padding:10px 14px;margin-top:12px}.proof b{color:var(--teal)}.proof code{font-size:14px}.new{display:inline-block;margin-left:6px;font:600 12px/1 Inter;padding:4px 8px;border-radius:99px;background:var(--mint);color:var(--navy);vertical-align:3px}
 .feat .how{font-size:13px}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .sum div{border-top:3px solid var(--mint);padding-top:10px}
@@ -55,6 +56,7 @@ footer a{color:var(--mint)}
 .feat h3{grid-column:1/-1;font-size:22px}
 .feat dl{margin:0}.feat dt{font-weight:700;font-size:14px;color:var(--teal);margin-top:10px}.feat dd{margin:2px 0 0}
 .feat .side{align-self:start}
+.proof{background:light-dark(#e6f6f3,#0d3036);border-left:4px solid var(--teal);padding:10px 14px;margin-top:12px}.proof b{color:var(--teal)}.proof code{font-size:14px}.new{display:inline-block;margin-left:6px;font:600 12px/1 Inter;padding:4px 8px;border-radius:99px;background:var(--mint);color:var(--navy);vertical-align:3px}
 .feat .how{color:var(--soft);font-size:14px;margin-top:10px}.feat .how a{color:var(--teal)}
 .explain{background:var(--panel)}.explain .cols p{margin-top:0}
 @media(max-width:760px){.feat{grid-template-columns:1fr}}
@@ -78,6 +80,7 @@ footer a{color:var(--mint)}
 
 <section class="band"><div class="wrap">
 <h2>Every feature, explained and priced</h2>
+<p>Each feature shows where to find it on your site. Items marked <span class="new">In this update</span> are finished and go live when the update is published.</p>
 <div id="feats"></div>
 <div class="total"><span>Total build</span><span id="tot"></span></div>
 </div></section>
@@ -129,13 +132,31 @@ const F=[
  ['9 video clips','Short cinematic videos of your vans, drivers and riders on the home page and each service page, plus a company explainer video.','Video shows riders what to expect, being helped aboard and strapped in safely, faster than any paragraph. It makes a small company look established.','Producing each clip, then compressing it so it loads quickly on phones.',225,900,4500,`9 clips at $25 each (freelance AI video under 30 seconds, ${a('fv','Fiverr')}), $100 and $500 (the $100–500 range for short ad videos, ${a('sov','Sovran')}).`],
  ['Ride request and facility referral forms','The forms where riders, families and hospital staff request a trip. Requests go straight to your inbox. They include spam protection (a hidden trap that catches robots, and a limit on repeat submissions) and a backup that opens the visitor\'s own email app if the system is ever down.','This is where visitors become customers. A form that breaks, or fills your inbox with spam, loses rides.','Building both forms, connecting them to an email service, the spam protection, the backup, and testing on phones.',...hr(8)],
  ['Reference numbers and branded receipts','Every request gets a reference number like CCT-4F2A9B. You get an "office copy" email with every detail. A rider who gives an email gets a branded receipt with your logo, a ride-progress tracker and the trip details. A matching "your ride is confirmed" email is designed and ready.','Riders know their request went through, and you and the rider can talk about the same request by its number. It looks like a much bigger company.','Designing emails that display correctly in Gmail, Outlook and phone mail apps (much harder than web pages), generating reference numbers, sending both copies, and testing.',...hr(7)],
- ['Drive-time lookup','A built-in tool that works out the driving time between a pickup address and the destination.','Lets trips be planned around the time the rider must arrive, so they aren\'t late for dialysis or an appointment.','Connecting to free map services that find addresses and calculate routes, and handling addresses they can\'t find.',...hr(5)],
+ ['Drive-time lookup','A built-in tool that works out the driving time between a pickup address and the destination. Pamela uses it to answer "how long is the drive?"','Lets trips be planned around the time the rider must arrive, so they aren\'t late for dialysis or an appointment.','Connecting to free map services that find addresses and calculate routes, and handling addresses they can\'t find.',...hr(5)],
  ['Motion design','Smooth scrolling and sections that animate gently into view as you scroll. It switches off automatically for visitors whose devices are set to reduce motion.','It\'s what makes a site feel premium instead of a template. Respecting the reduce-motion setting keeps it comfortable for visitors who get dizzy.','Choreographing the animations, making them smooth on older phones, and adding the reduced-motion fallback.',...hr(8)],
  ['Privacy and safety','A privacy notice beside every submit button, a full privacy page, forms that never ask for diagnoses or insurance numbers, and passwords and keys kept out of the site\'s code where hackers could find them.','Health-related businesses have to be careful with personal information. This keeps you and your riders safer and builds trust with hospitals.','Writing the notices in both languages, adding them to 90 forms, reviewing what the site collects, and storing keys securely.',...hr(3)],
- ['Testing and analytics','Automated tests that check the ride forms and emails, a full check of the live site on phone, tablet and desktop, and visitor analytics showing how many people visit and request rides.','Tests catch problems before riders do. Analytics show what\'s working.','Writing the tests, checking every page at three screen sizes, and setting up analytics.',...hr(6)]];
+ ['Testing','Automated tests that check the ride forms, the emails and Pamela\'s lookups, plus a full check of the live site on phone, tablet and desktop.','Tests catch problems before riders do, and make future changes safer.','Writing the tests and checking every page at three screen sizes.',...hr(6)]];
+const C=s=>`<code>compassioncaretransport.com${s}</code>`;
+// Proof that the site has each feature, in the same order as F. n = part of this update (live once published).
+const P=[
+ ['Live now: the home page, 7 service pages such as '+C('/services/dialysis-transportation/')+', '+C('/for-facilities/')+', '+C('/privacy/')+' and '+C('/accessibility/')+'. All 110 pages have their own title and description for Google, and a preview picture that shows when a link is texted or shared on Facebook.'],
+ ['All 110 pages have a search description, an "official address" tag so Google never splits your ranking across duplicate addresses, and language tags. Hidden Google labels: services on 101 pages, cities on 86, page trails on 102, videos on 15, and "medical business" on 104 (that last label is part of this update). A sitemap lists all 110 pages and a video sitemap lists all 9 videos. '+C('/robots.txt')+' invites every search engine in and points it to both.'],
+ ['42 city pages such as '+C('/dallas-fort-worth/garland/')+', each with its own city label for Google, plus the hub at '+C('/dallas-fort-worth/')+'. Every one has a Spanish twin, so 86 city pages in total.'],
+ [C('/llms.txt')+': a summary of your business, your confirmed facts and every page, written for AI tools. 73 questions and answers across 17 pages are labelled so AI assistants can quote them.',1],
+ [C('/faq/')+' and '+C('/es/faq/')+' with 13 answers each, linked from 107 pages. The home page and each service page also have their own short question sections.',1],
+ ['Every English page has a Spanish twin under '+C('/es/')+': 55 Spanish pages, including all 45 Spanish request forms.'],
+ ['55 pages at '+C('/es/')+', an "Español" switch at the top of every page, and language tags on all 110 pages so Google shows Spanish speakers the Spanish version.'],
+ ['A "Talk to Pamela" button at the bottom of all 110 pages, in English and Spanish.'],
+ ['9 videos: the home page hero, a clip on each service page, and the company explainer. All 9 are listed in the video sitemap so they can appear in Google\'s video results.'],
+ ['A ride request form on 90 pages (every page except privacy and accessibility), and a facility referral form with facility and role fields at '+C('/for-facilities/')+'.'],
+ ['An optional "Email for your receipt" field on all 90 forms. Reference numbers appear on screen after sending and in both emails. Riders receive their copy once the email domain is verified.',1],
+ ['Built into Pamela: she can look up the drive time between two addresses during a conversation.'],
+ ['Smooth scrolling and scroll animations on all 110 pages, turned off automatically for visitors who ask their phone for less motion.'],
+ ['A privacy notice beside the submit button on all 90 forms, plus full privacy pages at '+C('/privacy/')+' and '+C('/es/privacy/')+'.',1],
+ ['15 automated tests, all passing. On December 16, 2026 the live site was checked on phone, tablet and desktop: pages load fully, nothing hides behind the Pamela button, and no errors appeared.']];
 const $=n=>'$'+Math.round(n).toLocaleString('en-US');
 const sum=[0,1,2].map(i=>F.reduce((t,f)=>t+f[4+i],0));
-document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat"><h3>${f[0]}</h3><dl><dt>What it is</dt><dd>${f[1]}</dd><dt>Why it matters to you</dt><dd>${f[2]}</dd><dt>What goes into it</dt><dd>${f[3]}</dd></dl><div class="side"><div class="tiers">${['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(f[4+i])}</b></div>`).join('')}</div><p class="how"><b>Where the price comes from:</b> ${f[7]}</p></div></div>`).join('');
+document.getElementById('feats').innerHTML=F.map(f=>`<div class="feat"><h3>${f[0]}${P[F.indexOf(f)][1]?'<span class="new">In this update</span>':''}</h3><div><dl><dt>What it is</dt><dd>${f[1]}</dd><dt>Why it matters to you</dt><dd>${f[2]}</dd><dt>What goes into it</dt><dd>${f[3]}</dd></dl><div class="proof"><b>On your site:</b> ${P[F.indexOf(f)][0]}</div></div><div class="side"><div class="tiers">${['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(f[4+i])}</b></div>`).join('')}</div><p class="how"><b>Where the price comes from:</b> ${f[7]}</p></div></div>`).join('');
 document.getElementById('tot').textContent=sum.map($).join('  ·  ');
 document.getElementById('sum').innerHTML=['Low','Mid','High'].map((t,i)=>`<div><small>${t}</small><b>${$(sum[i])}</b></div>`).join('');
 const bars=[['Template site','Fiverr NEMT site',200],['Specialist plan, first year','5-page site you rent',5988],['A site like yours, low','Cheapest published rates',sum[0],1],['A site like yours, mid','Typical rates',sum[1],1],['A site like yours, high','Established US agency',sum[2],1]];
