@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Compassion Care fixes</title>
-<meta name="claude:search" content="A one-page summary of the fixes and upgrades made to the Compassion Care Transport website: each fix in plain words, the hours it takes, its low-end market price, and the friend price charged. Navy and teal brand colours with a photo of a driver greeting riders.">
+<meta name="claude:search" content="A one-page summary of the fixes and upgrades made to the Compassion Care Transport website: each fix in plain words, the hours it takes, its low-end market price and agency comparisons. Navy and teal brand colours with a photo of a driver greeting riders.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -44,11 +44,11 @@ footer a{color:var(--mint)}
 </style></head><body>
 <section class="band hero"><div class="wrap">
 <div>
-<h1>Your website fixes, done for $750</h1>
-<p>Every item on the fix plan was checked against the live site, and everything still missing has been built. At the lowest market rates, this work costs <b>$1,750</b>; at a typical agency it's about <b>$4,060</b>.</p>
-<div class="price">$750</div>
-<p><span class="strike">$1,750</span> &nbsp;<span class="strike">$4,060</span></p>
-<p class="note">About 17½ hours of work. You're paying around $43 an hour, less than half the $100/hour median for US web designers.</p>
+<h1>What these fixes cost on the open market</h1>
+<p>Every item on the fix plan was checked against the live site, and everything still missing has been built. This is what that work costs from a web designer, a freelance developer or an agency.</p>
+<div class="price">$1,750</div>
+<p>Low end of the market. Up to about <b>$4,060</b> at a typical agency.</p>
+<p class="note">About 17½ hours of work, priced at published US hourly rates.</p>
 </div>
 <img src="hero.jpg" width="1200" height="676" alt="A Compassion Care driver greeting two riders beside a branded van">
 </div></section>
@@ -58,7 +58,6 @@ footer a{color:var(--mint)}
 <p>Each line is priced at the $100/hour US web designer median, the low end of the market.</p>
 <div class="items" id="items"></div>
 <div class="total"><span>Low-end market price</span><span>$1,750</span></div>
-<div class="total" style="border-top-width:1px;color:var(--teal)"><span>Your price</span><span>$750</span></div>
 </div></section>
 
 <section class="band cmp"><div class="wrap">
@@ -70,7 +69,7 @@ footer a{color:var(--mint)}
 <section class="band"><div class="wrap cols">
 <div>
 <h2>Already in good shape</h2>
-<p>The live site was checked on phone, tablet and desktop. Pages load fully, nothing hides behind the chat button, and there are no errors. Those items on the plan were already fixed, so you aren't paying for them twice.</p>
+<p>The live site was checked on phone, tablet and desktop. Pages load fully, nothing hides behind the chat button, and there are no errors. Those items on the plan were already fixed, and are not counted here.</p>
 </div>
 <div>
 <h2>Next, when you're ready</h2>
@@ -97,7 +96,7 @@ const items=[
  ['Full check of the live site','Every item on the fix plan tested on phone, tablet and desktop, with no errors found',2],
  ['Handoff notes and safe settings file','A record of every change and a settings template, so keys never sit in the code',1]];
 document.getElementById('items').innerHTML=items.map(([t,d,h])=>`<div class="item"><b>${t}</b><em>$${(h*100).toLocaleString('en-US')}</em><span>${d}</span><i>${h} ${h===1?'hour':'hours'}</i></div>`).join('');
-const bars=[['Your price','Friend rate',750,1],['Low end of the market','$100/hour median web designer',1750],['Freelance developer','$135/hour median',2363],['Agency','$232/hour median',4060]];
+const bars=[['Low end of the market','$100/hour median web designer',1750,1],['Freelance developer','$135/hour median',2363],['Agency','$232/hour median',4060]];
 document.getElementById('bars').innerHTML=bars.map(([t,s,v,y])=>`<div class="row${y?' you':''}"><div>${t}<small>${s}</small></div><div><div class="bar" style="width:${v/4060*80}%"></div>$${v.toLocaleString('en-US')}</div></div>`).join('');
 }</script>
 </body></html>
