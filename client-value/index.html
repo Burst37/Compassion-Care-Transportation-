@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compassion Care website value</title>
+<meta name="claude:search" content="A one-page value summary for the Compassion Care Transport website: every feature that was built, what each would cost at the lowest published market rates, and how the build compares with template sites, specialist plans and agencies. Navy and teal brand colours with a photo of a driver greeting riders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06142a);--ink:light-dark(#071b35,#eaf4f6);--soft:light-dark(#4a5a6c,#a9bccb);--line:light-dark(#dbe7ea,#1c3452);--panel:light-dark(#f2f8f9,#0b2140);--navy:#071b35;--teal:#087e81;--mint:#65d9cb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+p{max-width:68ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero img{width:100%;height:auto;display:block;border-radius:6px}
+.hero p{color:#c9dbe6;font-size:17px}
+.big{font:700 clamp(52px,8vw,96px)/1 Inter,sans-serif;color:var(--mint);margin:18px 0 4px;letter-spacing:-.02em}
+.note{font-size:14px;color:var(--soft)}.hero .note{color:#9fb6c7}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px;margin-top:20px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.item b{font-size:17px}.item span{grid-column:1;color:var(--soft);font-size:15px}
+.item em{font-style:normal;font-weight:700;font-size:18px;grid-row:1/3;grid-column:2;color:var(--teal);align-self:start}
+.item.new b::after{content:"Added this week";margin-left:8px;font:600 12px/1 Inter;padding:3px 7px;border-radius:99px;background:var(--mint);color:var(--navy);vertical-align:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-top:3px solid var(--ink);padding-top:14px;margin-top:4px;font-weight:700;font-size:20px}
+.cmp{background:var(--panel)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;align-items:center;margin:18px 0}
+.row div:last-child{display:flex;align-items:center;gap:10px}
+.bar{height:26px;border-radius:3px;background:var(--line);flex:none}
+.row.you .bar{background:var(--teal)}.row.you{font-weight:700}
+.row small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}
+ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+.month{font:700 40px/1 Inter;color:var(--teal);margin:6px 0}
+footer{background:var(--navy);color:#9fb6c7;font-size:14px}
+footer a{color:var(--mint)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style></head><body>
+
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Your website, priced at the market's lowest rates</h1>
+<p>What has been built for Compassion Care Transport, costed line by line at the <b>bottom</b> of published agency and freelancer prices.</p>
+<div class="big">$13,800</div>
+<p class="note">Build value at low-end market rates (exact sum $13,769). Mid-market agencies charge about twice this; top US agencies, about four times.</p>
+</div>
+<img src="hero.jpg" width="1200" height="676" alt="A Compassion Care driver greeting two riders beside a branded van">
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What you're getting</h2>
+<p>110 pages in English and Spanish, a voice receptionist, and the systems behind the ride form. Each line uses the lowest price we could find a real vendor publishing.</p>
+<div class="items" id="items"></div>
+<div class="total"><span>Total, low-end market value</span><span>$13,769</span></div>
+</div></section>
+
+<section class="band cmp"><div class="wrap">
+<h2>How that compares</h2>
+<p>Most medical transport companies get one of the first two options below. You got what agencies charge five figures for.</p>
+<div id="bars"></div>
+<p class="note">Specialist plan: MedFlow Digital's entry plan is $499 a month for a 5-page site, with no voice receptionist, no Spanish site and no city pages. Agency figures are this same build at mid and top US rates.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>Keeping it running</h2>
+<div class="month">$300/mo</div>
+<p>Low-end market rate for a managed care plan ($100) plus voice receptionist management ($200). Add local SEO from $500 a month when you want to push rankings.</p>
+</div>
+<div>
+<h2>Ready when you are</h2>
+<p>These switch on as soon as you send the details:</p>
+<ul>
+<li><b>Prices on the site</b> and an instant fare estimate, once you share your rate card.</li>
+<li><b>Ride receipts to every rider</b>, once the domain is verified for email (about 10 minutes of DNS).</li>
+<li><b>HIPAA-ready intake forms</b>, if you start taking broker or Medicaid trips with medical details.</li>
+<li><b>Business email</b> on compassioncaretransport.com, and text-message ride confirmations.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Prices are public market benchmarks read in December 2026, not quotes: Clutch, Web Designer Academy, ProjectCostEstimator, MedFlow Digital, Arc4, GTS and Terratra translation rates, AgentZap, SuperDupr, Fiverr, GruffyGoat, Eight Hats and WebFX. Where no vendor publishes a price, the line is estimated hours at the $100/hour US median for web designers. The full sourced audit, with all 22 sources, is available on request.</p>
+</div></footer>
+
+<script>{
+const items=[
+ ['Custom-designed core site','Home, 7 service pages, facilities, privacy and accessibility, built to your brand',3650],
+ ['45 city pages','Dallas, Arlington, Allen, Garland and 41 more, so people searching their own city find you',2250],
+ ['Spanish translation','About 24,000 words translated, every page and form',2170],
+ ['Full Spanish website','A mirror of the English site, with the language links search engines need',1000],
+ ['Pamela, your AI receptionist','Talks with visitors in English or Spanish, day or night, and fills in their ride request',499],
+ ['8 cinematic video clips','Your vans, drivers and riders in motion across the site',200],
+ ['Ride requests and the tech underneath','Request and facility referral forms, drive-time lookup, motion design, Google structured data, automated tests',3000],
+ ['Branded ride receipts','Every request gets a reference number; you get an office copy with the full details, riders get a branded receipt',600,1],
+ ['Questions page and AI-search setup','Answers on cost, insurance, booking and vehicles in both languages, marked up for Google and AI assistants',400,1]];
+const $=n=>'$'+n.toLocaleString('en-US');
+document.getElementById('items').innerHTML=items.map(([t,d,p,n])=>`<div class="item${n?' new':''}"><b>${t}</b><em>${$(p)}</em><span>${d}</span></div>`).join('');
+const bars=[['Template site','Fiverr NEMT site',200],['Specialist plan, one year','5-page site you rent, $499/mo',5988],['Your website','At low-end market rates',13769,1],['Same build, mid-market agency','About twice the low end',28700],['Same build, top US agency','About four times the low end',54700]];
+document.getElementById('bars').innerHTML=bars.map(([t,s,v,y])=>`<div class="row${y?' you':''}"><div>${t}<small>${s}</small></div><div><div class="bar" style="width:${Math.max(1,v/54700*80)}%"></div>${$(v)}</div></div>`).join('');
+}</script>
+</body></html>

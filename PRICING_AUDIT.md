@@ -43,7 +43,9 @@ Per the owner's direction, this audit **quotes the low end of every sourced rang
 | AI voice receptionist setup | $499 |
 | 8 AI video clips | $200 |
 | APIs, motion, schema, tests | $3,000 |
-| **Build total** | **$12,769 → quote ≈ $12,800** |
+| Branded ride receipts, client + owner copy (added Dec 16) | $600 (6 est. hours × $100/hr [3]) |
+| FAQ pages EN/ES + FAQ schema + llms.txt (added Dec 16) | $400 (4 est. hours × $100/hr [3]) |
+| **Build total** | **$13,769 → quote ≈ $13,800** |
 
 For reference only: the same work at mid-market small-agency rates comes to about $28.7k, and at top US agency rates about $54.7k.
 
@@ -76,7 +78,7 @@ How this compares:
 | **Upsell package total** | | **$4,200** build + vendor fees |
 
 ## 5. Bottom line (low end)
-- **Build:** about **$12.8k**. This is the floor: below it, the build is being priced like a template site.
+- **Build:** about **$13.8k** (was $12.8k before receipts and FAQ). This is the floor: below it, the build is being priced like a template site.
 - **Monthly:** **$300**, or **$800** with local SEO.
 - **Next upsell package:** **$4,200** build, plus about $7 per user per month for email, $99 a month for HIPAA forms and Twilio usage.
 - **Weakest numbers:**
