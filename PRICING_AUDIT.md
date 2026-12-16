@@ -1,4 +1,4 @@
-# Pricing Audit — compassioncaretransport.com (sourced, December 2026)
+# Pricing Audit — compassioncaretransport.com (sourced, low-end, December 2026)
 
 Every figure below has a source, listed in §6. Where no published price exists, the line is costed as **hours × a published hourly rate**. The hours are our estimate and are marked **(est. hours)**. Sources are public web pages read via Firecrawl on 2026-12-16; several are vendor blogs with an interest in the numbers they publish. Treat these as market benchmarks, not quotes.
 
@@ -30,13 +30,22 @@ What's live: about 54 English pages (home, 7 services, facilities, privacy, acce
 | Intake/referral API, drive-time API, motion layer, schema, tests | **$3,000** | **$11,600** | 30–50 h (est. hours) × $100/hr [3] to $232/hr [4] |
 | **Total** | **$12,769** | **$54,660** | |
 
-### Quote by tier
+### Quote (low end, used throughout)
 
-| Tier | How it's worked out | Total |
-|---|---|---|
-| **Freelancer (floor)** | Low column | **≈ $12,800** |
-| **Small agency (realistic)** | Agency median site $9,100 [4]; city pages 45 × 0.75 h (est. hours) × $125/hr (Clutch band midpoint [5]) = $4,220; translation at the $0.13/word median [10] = $3,120; Spanish build 12 h (est. hours) × $125 = $1,500; voice $5,000 (agency floor [14]); video 8 × $100 [16] = $800; APIs, motion, QA 40 h (est. hours) × $125 = $5,000 | **≈ $28,740** |
-| **High (US agency, top rates)** | High column | **≈ $54,700** |
+Per the owner's direction, this audit **quotes the low end of every sourced range**.
+
+| Line | Low-end price |
+|---|---|
+| Core site (~12 pages) | $3,650 |
+| 45 city pages | $2,250 |
+| Spanish translation | $2,170 |
+| Spanish site build | $1,000 |
+| AI voice receptionist setup | $499 |
+| 8 AI video clips | $200 |
+| APIs, motion, schema, tests | $3,000 |
+| **Build total** | **$12,769 → quote ≈ $12,800** |
+
+For reference only: the same work at mid-market small-agency rates comes to about $28.7k, and at top US agency rates about $54.7k.
 
 How this compares:
 - **Above typical SMB spend:** most Clutch web projects and 61% of small-business sites cost under $10k [1][2].
@@ -53,22 +62,23 @@ How this compares:
 | Local SEO, US agencies | **$500–3,000**; single location $600–1,200 | [19] (WebFX survey of 250 marketers); [8] Arc4 |
 | NEMT-specialist all-in plan | $499 / $899 / $1,499 | [6] |
 
-**Realistic monthly retainer to quote:** care plan $150–350 plus voice management $200+ = **about $350–550 a month**, or **$850–1,500+** with local SEO.
+**Monthly retainer (low end):** care plan $100 (bottom of the standard tier [18]) + voice management $200 [14] = **$300 a month**. With local SEO at the $500 floor [19]: **$800 a month**.
 
 ## 4. Upsells (what this site is missing)
 
-| Add-on | Vendor cost | Build cost |
+| Add-on | Vendor cost | Build cost (low end) |
 |---|---|---|
-| Business email on the domain | Google Workspace Starter **$7/user/mo** (annual) or $8.40 flexible [20] | 2–4 h (est. hours) × $100–232 = $200–930 |
-| HIPAA forms with a BAA | Jotform Gold **$99/mo** (annual) or $129 monthly, BAA included [21] | 6–10 h (est. hours) = $600–2,320 |
-| SMS ride confirmations (Twilio) | **$0.0083 per message** plus carrier fees [22] | 8–16 h (est. hours) = $800–3,710 |
-| Fare estimator (needs the owner's rate card) | None (drive-time API already exists) | 10–20 h (est. hours) = $1,000–4,640 |
-| Dispatch/CRM webhook | Depends on their dispatch software | 16–40 h (est. hours) = $1,600–9,280 |
+| Business email on the domain | Google Workspace Starter **$7/user/mo** (annual) or $8.40 flexible [20] | 2 h (est. hours) × $100 = **$200** |
+| HIPAA forms with a BAA | Jotform Gold **$99/mo** (annual) or $129 monthly, BAA included [21] | 6 h (est. hours) × $100 = **$600** |
+| SMS ride confirmations (Twilio) | **$0.0083 per message** plus carrier fees [22] | 8 h (est. hours) × $100 = **$800** |
+| Fare estimator (needs the owner's rate card) | None (drive-time API already exists) | 10 h (est. hours) × $100 = **$1,000** |
+| Dispatch/CRM webhook | Depends on their dispatch software | 16 h (est. hours) × $100 = **$1,600** |
+| **Upsell package total** | | **$4,200** build + vendor fees |
 
-## 5. Bottom line
-- **Floor:** about **$12.8k**. Below that, the build is being priced like a template site.
-- **Realistic small-agency price:** about **$28.7k**, plus about **$350–550 a month**.
-- **Ceiling:** about **$55k** at top US agency rates.
+## 5. Bottom line (low end)
+- **Build:** about **$12.8k**. This is the floor: below it, the build is being priced like a template site.
+- **Monthly:** **$300**, or **$800** with local SEO.
+- **Next upsell package:** **$4,200** build, plus about $7 per user per month for email, $99 a month for HIPAA forms and Twilio usage.
 - **Weakest numbers:**
   - The voice-agent range ($499–10,000) spans template SaaS to custom build. This build is custom: bilingual, guardrailed, with tool calls and a test suite.
   - The "(est. hours)" lines rely on our own hour estimates.
